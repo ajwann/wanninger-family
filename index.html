@@ -322,6 +322,22 @@ abbr[title] { text-decoration: none; cursor: help; }
 .journey-svg .region { font-family: var(--sans); font-size: 11px; letter-spacing: .12em; text-transform: uppercase; fill: var(--muted); font-weight: 600; }
 .journey-svg .bracket { stroke: var(--rule); stroke-width: 1.5; fill: none; }
 .journey-svg .sea-lbl { font-family: var(--serif); font-style: italic; font-size: 13px; fill: var(--slate); }
+
+/* The crossing, as numbered stops */
+.legs { list-style: none; margin: 32px 0 0; padding: 0; display: grid; gap: 44px; }
+.leg { display: grid; gap: 20px; border-top: 1px solid var(--rule); padding-top: 28px; min-width: 0; scroll-margin-top: 16px; }
+.leg-head { display: grid; grid-template-columns: 44px minmax(0, 1fr); column-gap: 14px; row-gap: 2px; align-items: center; }
+.leg-num { grid-row: span 2; width: 44px; height: 44px; border-radius: 50%; background: var(--slate); color: var(--paper); display: grid; place-items: center; font-family: var(--serif); font-size: 21px; }
+.leg-head h3 { font-size: 25px; margin: 0; }
+.leg-meta { margin: 0; font-family: var(--mono); font-size: 13px; color: var(--muted); }
+.leg-meta .k { font-family: var(--sans); display: inline-block; font-size: 10.5px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; border-radius: 999px; padding: 0 7px; margin-left: 8px; vertical-align: 1px; }
+.leg-meta .k.exact { background: var(--sage-tint); color: var(--sage); }
+.leg-meta .k.est { border: 1px dashed var(--muted); color: var(--muted); }
+.leg-figs { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 16px; }
+.leg .ship-gallery { margin-bottom: 0; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.journey-svg .badge circle { fill: var(--slate); }
+.journey-svg .badge text { font-family: var(--serif); font-size: 14px; fill: var(--paper); }
 ol.stops { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); gap: 10px; counter-reset: stop; }
 ol.stops li { background: var(--paper); border: 1px solid var(--rule); border-radius: var(--r); padding: 12px 14px; display: grid; gap: 3px; font-size: 14px; color: var(--ink-2); counter-increment: stop; }
 ol.stops li b { font-family: var(--serif); font-weight: 500; font-size: 17px; color: var(--ink); }
@@ -346,7 +362,7 @@ dl.glossary dd { margin: 0; font-size: 14.5px; color: var(--ink-2); }
   .tree-layout { grid-template-columns: minmax(0, 1fr); }
   .entry { position: static; max-height: none; overflow: visible; break-before: page; }
   section.chapter { padding-block: 24px 0; }
-  .doc, figure.plate, .moment, ol.stops li, dl.glossary div { break-inside: avoid; }
+  .doc, figure.plate, .moment, ol.stops li, dl.glossary div, .leg-head, .sheet { break-inside: avoid; }
   .journey-scroll { overflow: visible; }
   a { color: inherit; }
 }
@@ -676,111 +692,194 @@ nav.toc a[aria-current="true"] { color: var(--slate); box-shadow: inset 0 -2px 0
   <section class="chapter" id="crossing">
     <div class="chapter-head">
       <div class="eyebrow">The crossing · spring 1884</div>
-      <h2>Antwerp to New York on the Westernland</h2>
-      <p>A National Archives index and the original manifest place Fanny and five children on the Red Star Line steamer Westernland, which reached New York on 11 June 1884. A gardener listed with them is almost certainly John.</p>
+      <h2>Untertraubenbach to Cincinnati, spring 1884</h2>
+      <p>In about four weeks of May and June 1884 the family went from a Bavarian village to an Ohio city. One record fixes the trip: a National Archives index and the original manifest place Fanny and five children on the Red Star Line steamer Westernland, which reached New York on 11 June 1884, and a gardener listed with them is almost certainly John. The other stops are worked out from guidebooks, newspapers and the family’s later papers, and each is marked as documented or estimated.</p>
     </div>
 
-    <div class="ship-gallery">
-      <figure class="plate">
-        <img src="img/westernland-photo.jpg" width="1100" height="688" alt="Black-and-white photo of the steamship Westernland at sea, with two funnels and four masts" loading="lazy">
-        <figcaption><b>The Westernland itself</b><span>A Red Star Line photo postcard of the ship the family sailed on. Its printed caption names the line’s New York office at 6 Bowling Green. The date of the photo is not known.</span><span class="credit">Museum aan de Stroom (MAS), Antwerp · CC0 public domain dedication · <a href="https://commons.wikimedia.org/wiki/File:Het_stoomschip_met_hulpzeilvermogen_Westernland,_asset_C2lRJXDVObRMcgtadgSi6SeY.tif" target="_blank" rel="noopener">Wikimedia Commons ↗</a></span></figcaption>
-      </figure>
-      <figure class="plate">
-        <img src="img/westernland-painting.jpg" width="903" height="542" alt="Oil painting of the Westernland under steam with sails set, flying the Red Star Line flag" loading="lazy">
-        <figcaption><b>Painted in 1887</b><span>Antonio Jacobsen, the New York marine painter, made this portrait three years after the family’s crossing. It shows the ship as she looked in their day.</span><span class="credit">Antonio Jacobsen, oil on canvas, 1887 · MAS, Antwerp · public domain · <a href="https://commons.wikimedia.org/wiki/File:Het_stoomschip_met_hulpzeilvermogen_%27Westernland%27,_asset_qdZlZXTYHkaSFJIcPhwOKQCk.tif" target="_blank" rel="noopener">Wikimedia Commons ↗</a></span></figcaption>
-      </figure>
-      <figure class="plate">
-        <img src="img/westernland-model.jpg" width="1100" height="206" alt="Wooden builder's half model of the Westernland's hull, mounted on a board" loading="lazy">
-        <figcaption><b>The builder’s half model, 1883</b><span>Shipbuilders shaped a half hull in wood before building the real thing. This one shows the long, narrow steel hull the Wanningers spent about eleven days inside.</span><span class="credit">Laird Brothers, Birkenhead · MAS, Antwerp · CC0 public domain dedication · <a href="https://commons.wikimedia.org/wiki/File:Halfmodel_op_plank_van_het_passagiersstoomschip_Westernland,_asset_A1wHWdrZB6OYOcYUPlytWhoa.tif" target="_blank" rel="noopener">Wikimedia Commons ↗</a></span></figcaption>
-      </figure>
+    <div class="journey-scroll">
+      <svg class="journey-svg" viewBox="0 0 820 160" role="img" aria-labelledby="cTitle">
+        <title id="cTitle">The crossing in seven stops, not to scale: 1 and 2, leaving Untertraubenbach near Cham and buying passage, May 1884; 3, by rail through Nuremberg, Frankfurt and Cologne; 4, sailing from Antwerp, probably 31 May; 5, ten to twelve days at sea in steerage; 6, landing at New York on 11 June; 7, by rail to Cincinnati, about 13 to 15 June.</title>
+        <path class="rail est" d="M50 92 H320"/>
+        <path class="sea" d="M320 92 C 380 72, 410 112, 455 92 S 530 72, 590 92"/>
+        <path class="rail est" d="M590 92 H770"/>
+        <circle class="stop home" cx="50" cy="92" r="7"/>
+        <circle class="stop" cx="130" cy="92" r="4"/><circle class="stop" cx="195" cy="92" r="4"/><circle class="stop" cx="260" cy="92" r="4"/>
+        <circle class="stop" cx="320" cy="92" r="6"/><circle class="stop" cx="590" cy="92" r="6"/><circle class="stop home" cx="770" cy="92" r="7"/>
+        <g class="badge"><circle cx="38" cy="40" r="12"/><text x="38" y="45" text-anchor="middle">1</text></g>
+        <g class="badge"><circle cx="66" cy="40" r="12"/><text x="66" y="45" text-anchor="middle">2</text></g>
+        <g class="badge"><circle cx="195" cy="40" r="12"/><text x="195" y="45" text-anchor="middle">3</text></g>
+        <g class="badge"><circle cx="320" cy="40" r="12"/><text x="320" y="45" text-anchor="middle">4</text></g>
+        <g class="badge"><circle cx="455" cy="40" r="12"/><text x="455" y="45" text-anchor="middle">5</text></g>
+        <g class="badge"><circle cx="590" cy="40" r="12"/><text x="590" y="45" text-anchor="middle">6</text></g>
+        <g class="badge"><circle cx="770" cy="40" r="12"/><text x="770" y="45" text-anchor="middle">7</text></g>
+        <text class="nm" x="52" y="124" text-anchor="middle">Untertraubenbach</text><text class="dt" x="52" y="140" text-anchor="middle">mid–late May</text>
+        <text class="dt" x="130" y="74" text-anchor="middle">Nuremberg</text><text class="dt" x="195" y="116" text-anchor="middle">Frankfurt</text><text class="dt" x="260" y="74" text-anchor="middle">Cologne</text>
+        <text class="nm" x="320" y="124" text-anchor="middle">Antwerp</text><text class="dt" x="320" y="140" text-anchor="middle">prob. 31 May</text>
+        <text class="sea-lbl" x="455" y="124" text-anchor="middle">Westernland · steerage</text><text class="dt" x="455" y="140" text-anchor="middle">10–12 days</text>
+        <text class="nm" x="590" y="124" text-anchor="middle">New York</text><text class="dt" x="590" y="140" text-anchor="middle">11 June</text>
+        <text class="nm" x="770" y="124" text-anchor="middle">Cincinnati</text><text class="dt" x="770" y="140" text-anchor="middle">c. 13–15 June</text>
+      </svg>
     </div>
-    <div class="two">
-      <div class="prose">
-        <h3>The ship</h3>
-        <p>The Westernland was barely seven months into service. Laird Brothers of Birkenhead launched her on 4 August 1883, and she left Antwerp on her maiden voyage that November. She was the Red Star Line’s first steel-hulled ship and its first with two funnels, and she still carried four masts with sails as a backup to her single compound steam engine. At about 14.5 knots she was a modern, middle-sized emigrant liner, built for exactly the kind of family travelling in her lower decks.</p>
-        <p>The Red Star Line was a Belgian-American company that ran from Antwerp. For Bavarians, Antwerp was a real alternative to Bremen and Hamburg, because it could be reached by rail through the Rhineland.</p>
+    <p class="fineprint">A sketch, not to scale. Numbers match the stops below. Dotted lines are legs by rail that no record describes; the dashed line is the sea crossing. Only stop 6 rests on a record of the trip itself.</p>
 
-        <h3>The train to Antwerp <span class="label-est">Worked out from 1884 guidebooks</span></h3>
-        <p>No ticket or train record for the family has turned up, so this route comes from the railway guides of 1884, not from a family paper. Untertraubenbach lay just west of Cham, on the Bavarian State Railways line that ran west through Pösing, Roding, Bodenwöhr and Schwandorf to Amberg and Nuremberg. Baedeker’s 1884 guide puts Cham 142 km from Nuremberg. No express trains used this line, and its full length of 161 km took 5 to 6 hours, for 5.50 marks in third class. So the first leg, from Cham to Nuremberg, took about five hours on a slow train.</p>
-        <p>From Nuremberg the main line ran through Würzburg and Aschaffenburg to Frankfurt (233 km), then down the Rhine to Cologne. Two lines led on into Belgium: through Aachen, Verviers, Liège and Leuven to Antwerp, or from Mönchengladbach through Dutch Limburg and Neerpelt to Antwerp (160 km). Either way it was about 800 to 850 km with several changes, most likely a day and a half to two days on the road. At the 1884 third-class fares in the guide, about 3.4 pfennigs a kilometre on the Bavarian lines, the rail leg would have cost very roughly 25 to 30 marks for each adult.</p>
-        <figure class="plate">
-          <a href="img/period-1872-ostbahn-third-class-car.jpg" target="_blank" rel="noopener"><img src="img/sm/period-1872-ostbahn-third-class-car.jpg" width="1000" height="751" alt="Black-and-white works photograph of a small two-axle wooden railway carriage with four doors marked III, lettered B.O.B. C. 583, standing on a turntable track, under the printed heading Maschinenbau-Actien-Gesellschaft Nürnberg" loading="lazy"></a>
-          <figcaption><b>A third-class carriage of the Cham line, about 1872</b><span>The Bavarian Eastern Railway, which built the line through Cham, ordered cars like this one, no. 583, from the Nuremberg works that later became MAN. The “III” on the doors marks third class, the cheapest of the three. The state railways took over the company in 1876, so cars of this kind were still running when the family left in 1884. Which car they actually rode in is not known.</span><span class="credit">Works photograph from the MAN wagon catalogue, Verkehrsmuseum Nürnberg · public domain · <a href="https://commons.wikimedia.org/wiki/File:BOB_Ci72_583.jpg" target="_blank" rel="noopener">Wikimedia Commons ↗</a></span></figcaption>
-        </figure>
-        <figure class="plate">
-          <a href="img/place-cham-station-1916.jpg" target="_blank" rel="noopener"><img src="img/sm/place-cham-station-1916.jpg" width="1000" height="695" alt="Sepia postcard captioned Cham, Partie am Bahnhof, looking past a goods shed and station buildings toward the town's church towers and a wooded hill" loading="lazy"></a>
-          <figcaption><b>Cham station, 32 years later</b><span>A 1916 postcard of the station area in Cham, the most likely place the family boarded. The town had grown since 1884, so not every building here is one they would have seen.</span><span class="credit">Postcard, publisher unknown, 1916 · public domain · <a href="https://commons.wikimedia.org/wiki/File:AK_-_Cham_-_Partie_am_Bahnhof_-_1916.jpg" target="_blank" rel="noopener">Wikimedia Commons ↗</a></span></figcaption>
-        </figure>
-        <figure class="plate">
-          <a href="img/period-1884-red-star-ad.jpg" target="_blank" rel="noopener"><img src="img/sm/period-1884-red-star-ad.jpg" width="1000" height="601" alt="1884 German newspaper advertisement headed Amerika, with a woodcut of a two-masted steamer, offering Red Star Line sailings from Antwerp every Saturday to New York and Philadelphia, with fares and the names of agents" loading="lazy"></a>
-          <figcaption><b>What the Red Star Line offered Bavarians in spring 1884</b><span>A Munich newspaper advertisement from March 1884, two months before the family sailed. It promises a sailing from Antwerp “every Saturday” to New York and Philadelphia, German-speaking staff and a doctor on every ship, and steerage (third class) at 80 marks. The sole general agent for Bavaria was F. J. Bothof of Aschaffenburg, with sub-agents in Munich, Pfaffenhofen, Ingolstadt, Landsberg and Aichach. None is listed for the Cham area.</span><span class="credit">Neueste Nachrichten und Münchener Anzeiger, 22 March 1884, p. 6 · Bayerische Staatsbibliothek, digiPress · Public Domain Mark 1.0 · <a href="https://digipress.digitale-sammlungen.de/view/bsb00133949_00545_u001" target="_blank" rel="noopener">digiPress ↗</a></span></figcaption>
-        </figure>
-        <p>At 80 marks a head, seven full steerage fares would have come to 560 marks before the train. Children usually paid less, but the line’s 1884 child rates have not been found. The ad also helps with the sailing date: the Westernland reached New York on Wednesday 11 June, and the Saturday before that was 31 May, eleven days earlier. That fits her speed, so 31 May is the likeliest day they sailed.</p>
-
-        <h3>Tickets and train records</h3>
-        <p>There is no train manifest to find. Railways of the time sold small card tickets with no names on them and kept no lists of passengers. The ship contract that an emigrant signed with the agent (the <i>Überfahrtsvertrag</i>) went home with the family, so it survives only if a relative kept it. Antwerp’s emigrant passenger lists survive only from the 1890s, and the indexed emigration files for the Cham district at the Amberg state archive stop around 1861.</p>
-
-        <h3>Life in steerage <span class="label-est">Typical for the period</span></h3>
-        <p>No account of this particular voyage survives in the family records, so what follows is a description of steerage travel in the early 1880s, not a report of what the Wanningers saw. Their manifest shows they travelled in steerage, the cheapest class.</p>
-        <p>Steerage meant open compartments below the main deck, lined with two-tier bunks. Single men were usually berthed apart from families and single women. Passengers often had to bring their own mattress, blanket, plate, cup and spoon, and many bought them at the port. Air came through hatches and ventilators, and in rough weather the hatches were closed. Washing was mostly in cold salt water.</p>
-        <p>The line supplied the food, served at long tables or carried down in mess tins. A steerage passenger writing in July 1884 about another steamer listed coffee sweetened with molasses and bread or porridge in the morning, then soup, salt beef or salt pork and potatoes at midday, with a pudding on Sundays. That writer called the food the worst part of the trip. Seasickness flattened many people for the first days. In good weather, steerage passengers crowded onto their section of open deck, where there was singing, cards and talk in a dozen languages.</p>
-        <p>At the Westernland’s speed the crossing would have taken roughly ten to twelve days. For Fanny, 51, keeping five children aged 9 to 16 fed and together in a crowded compartment was likely the hardest part of the voyage.</p>
-
-        <h3>Arrival</h3>
-        <p>In 1884 New York had no Ellis Island. Immigrants landed at Castle Garden, the state’s station at the Battery on the tip of Manhattan, where names were taken, money could be changed and railroad tickets bought. From there, a family bound for Cincinnati would normally go by train, a trip of a day or more.</p>
-      </div>
-
-      <div style="display:grid; gap:20px; min-width:0">
-        <div class="sheet">
-          <div class="eyebrow">Ship’s particulars</div>
-          <h3>SS Westernland (1883)</h3>
-          <dl class="spec">
-            <dt>Line</dt><dd>Red Star Line, Antwerp–New York</dd>
-            <dt>Builder</dt><dd>Laird Brothers, Birkenhead</dd>
-            <dt>Launched</dt><dd>4 August 1883</dd>
-            <dt>Maiden voyage</dt><dd>3 November 1883</dd>
-            <dt>Size</dt><dd class="mono">5,708–5,736 gross tons · 440 × 47 ft</dd>
-            <dt>Power</dt><dd>One compound steam engine, single screw; four masts for sail</dd>
-            <dt>Speed</dt><dd class="mono">about 14.5 knots</dd>
-            <dt>Hull</dt><dd>Steel, the line’s first</dd>
-            <dt>Fate</dt><dd>American Line service from 1901, back with Red Star 1906; sold and scrapped in Italy around 1910–12</dd>
-          </dl>
-          <p class="fineprint">Sources disagree slightly on tonnage and on the scrapping date.</p>
+    <ol class="legs">
+      <li class="leg" id="leg-1">
+        <div class="leg-head">
+          <span class="leg-num" aria-hidden="true">1</span>
+          <h3><span class="sr">Stop 1: </span>Leaving Untertraubenbach</h3>
+          <p class="leg-meta">mid–late May 1884 · near Cham, Bavaria<span class="k est">Estimate</span></p>
         </div>
+        <div class="prose">
+          <p>No record names the family’s home town, because the 1884 manifest has no column for one. John was probably the Johann Baptist Wanninger baptized at Untertraubenbach, house no. 15, in 1836, the son of a cottager with a small plot that could not be split again among his sons. So Untertraubenbach is the likeliest starting point, but it rests on a family tree, not a record.</p>
+          <p>Families like this often left because there was no land to inherit and little paid work, while letters and agents told of jobs in America. John was a gardener of about 48, Fanny was 51, and their five children with them were aged 9 to 16. Their daughter Eleonora is not on the ship’s list. <a href="#bavaria">More on the village and the family’s land ↓</a></p>
+        </div>
+      </li>
 
-        <div class="sheet">
-          <div class="eyebrow">Manifest no. 80536 · arrived 11 June 1884</div>
-          <h3>The family as written</h3>
-          <div class="manifest-wrap">
-            <table class="manifest">
-              <thead><tr><th>As written</th><th>Age</th><th>Calling</th><th>Who it is</th></tr></thead>
-              <tbody>
-                <tr><td class="hand">Jos.(?) Wonninger</td><td class="mono">44</td><td>Gardener</td><td>Probably John (a gardener; first name hard to read, age off by four)</td></tr>
-                <tr><td class="hand">Franz. Wonninger</td><td class="mono">51</td><td>—</td><td>Fanny</td></tr>
-                <tr><td class="hand">Jg. Wonninger</td><td class="mono">16</td><td></td><td>George (Georg)</td></tr>
-                <tr><td class="hand">Aug. Wonninger</td><td class="mono">15</td><td></td><td>Augusta (indexed as male)</td></tr>
-                <tr><td class="hand">Wilh. Wonninger</td><td class="mono">13</td><td></td><td>William</td></tr>
-                <tr><td class="hand">Joh. Wonninger</td><td class="mono">12</td><td></td><td>John Jr.</td></tr>
-                <tr><td class="hand">Clem. Wonninger</td><td class="mono">9</td><td></td><td>Clement</td></tr>
-              </tbody>
-            </table>
+      <li class="leg" id="leg-2">
+        <div class="leg-head">
+          <span class="leg-num" aria-hidden="true">2</span>
+          <h3><span class="sr">Stop 2: </span>Buying passage</h3>
+          <p class="leg-meta">spring 1884 · an emigration agent<span class="k est">Estimate</span></p>
+        </div>
+        <div class="two">
+          <div class="prose">
+            <p>At 80 marks a head, seven full steerage fares would have come to 560 marks before the train. Children usually paid less, but the line’s 1884 child rates have not been found.</p>
+            <p>There is no train manifest to find. Railways of the time sold small card tickets with no names on them and kept no lists of passengers. The ship contract that an emigrant signed with the agent (the <i>Überfahrtsvertrag</i>) went home with the family, so it survives only if a relative kept it. Antwerp’s emigrant passenger lists survive only from the 1890s, and the indexed emigration files for the Cham district at the Amberg state archive stop around 1861.</p>
           </div>
-          <p class="fineprint">Country: Germany. Destination: New York. Class: steerage. The 1884 form has no column for a home town. Eleonora is not on this list.</p>
+          <figure class="plate">
+            <a href="img/period-1884-red-star-ad.jpg" target="_blank" rel="noopener"><img src="img/sm/period-1884-red-star-ad.jpg" width="1000" height="601" alt="1884 German newspaper advertisement headed Amerika, with a woodcut of a two-masted steamer, offering Red Star Line sailings from Antwerp every Saturday to New York and Philadelphia, with fares and the names of agents" loading="lazy"></a>
+            <figcaption><b>What the Red Star Line offered Bavarians in spring 1884</b><span>A Munich newspaper advertisement from March 1884, two months before the family sailed. It promises a sailing from Antwerp “every Saturday” to New York and Philadelphia, German-speaking staff and a doctor on every ship, and steerage (third class) at 80 marks. The sole general agent for Bavaria was F. J. Bothof of Aschaffenburg, with sub-agents in Munich, Pfaffenhofen, Ingolstadt, Landsberg and Aichach. None is listed for the Cham area.</span><span class="credit">Neueste Nachrichten und Münchener Anzeiger, 22 March 1884, p. 6 · Bayerische Staatsbibliothek, digiPress · Public Domain Mark 1.0 · <a href="https://digipress.digitale-sammlungen.de/view/bsb00133949_00545_u001" target="_blank" rel="noopener">digiPress ↗</a></span></figcaption>
+          </figure>
         </div>
+      </li>
 
-        <div class="sheet">
-          <div class="eyebrow">Voyage dates</div>
-          <h3>Exact where a record says so, estimated where not</h3>
-          <ul class="dates">
-            <li class="est"><span class="d">mid–late May 1884</span><span><b>Leave home in Bavaria</b><span class="k est">Estimate</span><small>Home town not yet known. John was probably baptized at Untertraubenbach near Cham.</small></span></li>
-            <li class="est"><span class="d">late May 1884</span><span><b>By rail west to Antwerp</b><span class="k est">Estimate</span><small>Probably from Cham through Schwandorf, Nuremberg, Frankfurt and Cologne, about 800 to 850 km and a day and a half to two days. Worked out from 1884 guidebooks; no ticket survives.</small></span></li>
-            <li class="est"><span class="d">probably Sat 31 May 1884</span><span><b>Sail from Antwerp</b><span class="k est">Estimate</span><small>The Red Star Line sailed from Antwerp every Saturday in 1884, and 31 May is the Saturday that fits the arrival: about 3,400 nautical miles at 12 to 14 knots is 10 to 12 days. No departure record was found.</small></span></li>
-            <li><span class="d">11 Jun 1884</span><span><b>Arrive New York, land at Castle Garden</b><span class="k exact">Exact</span><small>Manifest no. 80536, National Archives index. <a href="#doc-1884">See the record ↓</a></small></span></li>
-            <li class="est"><span class="d">c. 13–15 Jun 1884</span><span><b>By rail to Cincinnati</b><span class="k est">Estimate</span><small>A day or two by train. John Jr.’s 1893 naturalization says he came “on or about the 13 day of June 1884”; George’s says 11 June, the landing day. <a href="#doc-1893">See the record ↓</a></small></span></li>
-          </ul>
+      <li class="leg" id="leg-3">
+        <div class="leg-head">
+          <span class="leg-num" aria-hidden="true">3</span>
+          <h3><span class="sr">Stop 3: </span>By train to Antwerp</h3>
+          <p class="leg-meta">late May 1884 · Cham, Nuremberg, Frankfurt, Cologne, Antwerp<span class="k est">Estimate · 1884 guidebooks</span></p>
         </div>
-      </div>
-    </div>
+        <div class="prose">
+          <p>No ticket or train record for the family has turned up, so this route comes from the railway guides of 1884, not from a family paper. Untertraubenbach lay just west of Cham, on the Bavarian State Railways line that ran west through Pösing, Roding, Bodenwöhr and Schwandorf to Amberg and Nuremberg. Baedeker’s 1884 guide puts Cham 142 km from Nuremberg. No express trains used this line, and its full length of 161 km took 5 to 6 hours, for 5.50 marks in third class. So the first leg, from Cham to Nuremberg, took about five hours on a slow train.</p>
+          <p>From Nuremberg the main line ran through Würzburg and Aschaffenburg to Frankfurt (233 km), then down the Rhine to Cologne. Two lines led on into Belgium: through Aachen, Verviers, Liège and Leuven to Antwerp, or from Mönchengladbach through Dutch Limburg and Neerpelt to Antwerp (160 km). Either way it was about 800 to 850 km with several changes, most likely a day and a half to two days on the road. At the 1884 third-class fares in the guide, about 3.4 pfennigs a kilometre on the Bavarian lines, the rail leg would have cost very roughly 25 to 30 marks for each adult.</p>
+        </div>
+        <div class="leg-figs">
+          <figure class="plate">
+            <a href="img/period-1872-ostbahn-third-class-car.jpg" target="_blank" rel="noopener"><img src="img/sm/period-1872-ostbahn-third-class-car.jpg" width="1000" height="751" alt="Black-and-white works photograph of a small two-axle wooden railway carriage with four doors marked III, lettered B.O.B. C. 583, standing on a turntable track, under the printed heading Maschinenbau-Actien-Gesellschaft Nürnberg" loading="lazy"></a>
+            <figcaption><b>A third-class carriage of the Cham line, about 1872</b><span>The Bavarian Eastern Railway, which built the line through Cham, ordered cars like this one, no. 583, from the Nuremberg works that later became MAN. The “III” on the doors marks third class, the cheapest of the three. The state railways took over the company in 1876, so cars of this kind were still running when the family left in 1884. Which car they actually rode in is not known.</span><span class="credit">Works photograph from the MAN wagon catalogue, Verkehrsmuseum Nürnberg · public domain · <a href="https://commons.wikimedia.org/wiki/File:BOB_Ci72_583.jpg" target="_blank" rel="noopener">Wikimedia Commons ↗</a></span></figcaption>
+          </figure>
+          <figure class="plate">
+            <a href="img/place-cham-station-1916.jpg" target="_blank" rel="noopener"><img src="img/sm/place-cham-station-1916.jpg" width="1000" height="695" alt="Sepia postcard captioned Cham, Partie am Bahnhof, looking past a goods shed and station buildings toward the town's church towers and a wooded hill" loading="lazy"></a>
+            <figcaption><b>Cham station, 32 years later</b><span>A 1916 postcard of the station area in Cham, the most likely place the family boarded. The town had grown since 1884, so not every building here is one they would have seen.</span><span class="credit">Postcard, publisher unknown, 1916 · public domain · <a href="https://commons.wikimedia.org/wiki/File:AK_-_Cham_-_Partie_am_Bahnhof_-_1916.jpg" target="_blank" rel="noopener">Wikimedia Commons ↗</a></span></figcaption>
+          </figure>
+        </div>
+      </li>
+
+      <li class="leg" id="leg-4">
+        <div class="leg-head">
+          <span class="leg-num" aria-hidden="true">4</span>
+          <h3><span class="sr">Stop 4: </span>Sailing from Antwerp</h3>
+          <p class="leg-meta">probably Saturday 31 May 1884 · Antwerp<span class="k est">Estimate</span></p>
+        </div>
+        <div class="ship-gallery">
+          <figure class="plate">
+            <img src="img/westernland-photo.jpg" width="1100" height="688" alt="Black-and-white photo of the steamship Westernland at sea, with two funnels and four masts" loading="lazy">
+            <figcaption><b>The Westernland itself</b><span>A Red Star Line photo postcard of the ship the family sailed on. Its printed caption names the line’s New York office at 6 Bowling Green. The date of the photo is not known.</span><span class="credit">Museum aan de Stroom (MAS), Antwerp · CC0 public domain dedication · <a href="https://commons.wikimedia.org/wiki/File:Het_stoomschip_met_hulpzeilvermogen_Westernland,_asset_C2lRJXDVObRMcgtadgSi6SeY.tif" target="_blank" rel="noopener">Wikimedia Commons ↗</a></span></figcaption>
+          </figure>
+          <figure class="plate">
+            <img src="img/westernland-painting.jpg" width="903" height="542" alt="Oil painting of the Westernland under steam with sails set, flying the Red Star Line flag" loading="lazy">
+            <figcaption><b>Painted in 1887</b><span>Antonio Jacobsen, the New York marine painter, made this portrait three years after the family’s crossing. It shows the ship as she looked in their day.</span><span class="credit">Antonio Jacobsen, oil on canvas, 1887 · MAS, Antwerp · public domain · <a href="https://commons.wikimedia.org/wiki/File:Het_stoomschip_met_hulpzeilvermogen_%27Westernland%27,_asset_qdZlZXTYHkaSFJIcPhwOKQCk.tif" target="_blank" rel="noopener">Wikimedia Commons ↗</a></span></figcaption>
+          </figure>
+          <figure class="plate">
+            <img src="img/westernland-model.jpg" width="1100" height="206" alt="Wooden builder's half model of the Westernland's hull, mounted on a board" loading="lazy">
+            <figcaption><b>The builder’s half model, 1883</b><span>Shipbuilders shaped a half hull in wood before building the real thing. This one shows the long, narrow steel hull the Wanningers spent about eleven days inside.</span><span class="credit">Laird Brothers, Birkenhead · MAS, Antwerp · CC0 public domain dedication · <a href="https://commons.wikimedia.org/wiki/File:Halfmodel_op_plank_van_het_passagiersstoomschip_Westernland,_asset_A1wHWdrZB6OYOcYUPlytWhoa.tif" target="_blank" rel="noopener">Wikimedia Commons ↗</a></span></figcaption>
+          </figure>
+        </div>
+        <div class="two">
+          <div class="prose">
+            <p>The ad also helps with the sailing date: the Westernland reached New York on Wednesday 11 June, and the Saturday before that was 31 May, eleven days earlier. That fits her speed, so 31 May is the likeliest day they sailed.</p>
+            <p>At about 3,400 nautical miles and 12 to 14 knots, the crossing took 10 to 12 days. No departure record was found: Antwerp’s emigrant passenger lists survive only from the 1890s.</p>
+            <p>The Westernland was barely seven months into service. Laird Brothers of Birkenhead launched her on 4 August 1883, and she left Antwerp on her maiden voyage that November. She was the Red Star Line’s first steel-hulled ship and its first with two funnels, and she still carried four masts with sails as a backup to her single compound steam engine. At about 14.5 knots she was a modern, middle-sized emigrant liner, built for exactly the kind of family travelling in her lower decks.</p>
+            <p>The Red Star Line was a Belgian-American company that ran from Antwerp. For Bavarians, Antwerp was a real alternative to Bremen and Hamburg, because it could be reached by rail through the Rhineland.</p>
+          </div>
+          <div class="sheet">
+            <div class="eyebrow">Ship’s particulars</div>
+            <h3>SS Westernland (1883)</h3>
+            <dl class="spec">
+              <dt>Line</dt><dd>Red Star Line, Antwerp–New York</dd>
+              <dt>Builder</dt><dd>Laird Brothers, Birkenhead</dd>
+              <dt>Launched</dt><dd>4 August 1883</dd>
+              <dt>Maiden voyage</dt><dd>3 November 1883</dd>
+              <dt>Size</dt><dd class="mono">5,708–5,736 gross tons · 440 × 47 ft</dd>
+              <dt>Power</dt><dd>One compound steam engine, single screw; four masts for sail</dd>
+              <dt>Speed</dt><dd class="mono">about 14.5 knots</dd>
+              <dt>Hull</dt><dd>Steel, the line’s first</dd>
+              <dt>Fate</dt><dd>American Line service from 1901, back with Red Star 1906; sold and scrapped in Italy around 1910–12</dd>
+            </dl>
+            <p class="fineprint">Sources disagree slightly on tonnage and on the scrapping date.</p>
+          </div>
+        </div>
+      </li>
+
+      <li class="leg" id="leg-5">
+        <div class="leg-head">
+          <span class="leg-num" aria-hidden="true">5</span>
+          <h3><span class="sr">Stop 5: </span>Ten to twelve days in steerage</h3>
+          <p class="leg-meta">about 31 May to 11 June 1884 · the North Atlantic<span class="k est">Typical for the period</span></p>
+        </div>
+        <div class="prose">
+          <p>No account of this particular voyage survives in the family records, so what follows is a description of steerage travel in the early 1880s, not a report of what the Wanningers saw. Their manifest shows they travelled in steerage, the cheapest class.</p>
+          <p>Steerage meant open compartments below the main deck, lined with two-tier bunks. Single men were usually berthed apart from families and single women. Passengers often had to bring their own mattress, blanket, plate, cup and spoon, and many bought them at the port. Air came through hatches and ventilators, and in rough weather the hatches were closed. Washing was mostly in cold salt water.</p>
+          <p>The line supplied the food, served at long tables or carried down in mess tins. A steerage passenger writing in July 1884 about another steamer listed coffee sweetened with molasses and bread or porridge in the morning, then soup, salt beef or salt pork and potatoes at midday, with a pudding on Sundays. That writer called the food the worst part of the trip. Seasickness flattened many people for the first days. In good weather, steerage passengers crowded onto their section of open deck, where there was singing, cards and talk in a dozen languages.</p>
+          <p>At the Westernland’s speed the crossing would have taken roughly ten to twelve days. For Fanny, 51, keeping five children aged 9 to 16 fed and together in a crowded compartment was likely the hardest part of the voyage.</p>
+        </div>
+      </li>
+
+      <li class="leg" id="leg-6">
+        <div class="leg-head">
+          <span class="leg-num" aria-hidden="true">6</span>
+          <h3><span class="sr">Stop 6: </span>Landing at Castle Garden</h3>
+          <p class="leg-meta">Wednesday 11 June 1884 · New York<span class="k exact">Documented</span></p>
+        </div>
+        <div class="two">
+          <div class="prose">
+            <p>The Westernland’s passenger list, manifest no. 80536, is the one record of the trip itself. The National Archives’ index of German passengers lists Fanny and five children under the misspelling Wonminger, with a gardener who is almost certainly John. <a href="#doc-1884">See the record ↓</a></p>
+            <p>In 1884 New York had no Ellis Island. Immigrants landed at Castle Garden, the state’s station at the Battery on the tip of Manhattan, where names were taken, money could be changed and railroad tickets bought. From there, a family bound for Cincinnati would normally go by train, a trip of a day or more.</p>
+          </div>
+          <div class="sheet">
+            <div class="eyebrow">Manifest no. 80536 · arrived 11 June 1884</div>
+            <h3>The family as written</h3>
+            <div class="manifest-wrap">
+              <table class="manifest">
+                <thead><tr><th>As written</th><th>Age</th><th>Calling</th><th>Who it is</th></tr></thead>
+                <tbody>
+                  <tr><td class="hand">Jos.(?) Wonninger</td><td class="mono">44</td><td>Gardener</td><td>Probably John (a gardener; first name hard to read, age off by four)</td></tr>
+                  <tr><td class="hand">Franz. Wonninger</td><td class="mono">51</td><td>—</td><td>Fanny</td></tr>
+                  <tr><td class="hand">Jg. Wonninger</td><td class="mono">16</td><td></td><td>George (Georg)</td></tr>
+                  <tr><td class="hand">Aug. Wonninger</td><td class="mono">15</td><td></td><td>Augusta (indexed as male)</td></tr>
+                  <tr><td class="hand">Wilh. Wonninger</td><td class="mono">13</td><td></td><td>William</td></tr>
+                  <tr><td class="hand">Joh. Wonninger</td><td class="mono">12</td><td></td><td>John Jr.</td></tr>
+                  <tr><td class="hand">Clem. Wonninger</td><td class="mono">9</td><td></td><td>Clement</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="fineprint">Country: Germany. Destination: New York. Class: steerage. The 1884 form has no column for a home town. Eleonora is not on this list.</p>
+          </div>
+        </div>
+      </li>
+
+      <li class="leg" id="leg-7">
+        <div class="leg-head">
+          <span class="leg-num" aria-hidden="true">7</span>
+          <h3><span class="sr">Stop 7: </span>By train to Cincinnati</h3>
+          <p class="leg-meta">about 13–15 June 1884 · Cincinnati, Ohio<span class="k est">Estimate</span></p>
+        </div>
+        <div class="prose">
+          <p>From New York to Cincinnati was a day or two by train. The family’s own later papers agree on the month: John Jr.’s 1893 naturalization says he came “on or about the 13 day of June 1884”, and George’s gives 11 June, the landing day. <a href="#doc-1893">See John Jr.’s record ↓</a> <a href="#doc-1890">See George’s record ↓</a></p>
+          <p>Where they lived first is not known. The first address on record is 839 Central Avenue in the West End, where John died in 1890, six years after they arrived.</p>
+        </div>
+      </li>
+    </ol>
   </section>
 
   <section class="chapter" id="bavaria">
