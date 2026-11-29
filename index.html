@@ -480,6 +480,15 @@ nav.toc a[aria-current="true"] { color: var(--slate); box-shadow: inset 0 -2px 0
 
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } }
 </style>
+<style id="name-marks-css">
+/* Blue underline under the person's name on baptism and burial pictures, drawn over the unaltered image */
+.mk-host { position: relative; }
+.mk { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
+.mk line { stroke: #34506B; stroke-linecap: round; stroke-width: 2.5px; vector-effect: non-scaling-stroke; }
+.lightbox .mk-host { width: min(100%, 1000px); margin: 0 auto; }
+.lightbox .mk-host img { width: 100%; }
+.lightbox .mk line { stroke-width: 3.5px; }
+</style>
 </head>
 <body>
 <div class="wrap">
@@ -3184,6 +3193,48 @@ new MutationObserver(() => markNewTab(entry)).observe(entry, { childList: true }
     if (e.key === "Escape") shut();
     else if (e.key === "Tab") { e.preventDefault(); closeBtn.focus(); }
   });
+})();
+</script>
+
+<script id="name-marks-js">
+/* Where the person's name sits on each baptism and burial picture: [image width, image height, [[x from, x to, y], ...]] in the picture's own pixels.
+   The pictures themselves stay exactly as the archive published them; the line is drawn on top. */
+(() => {
+  const MARKS = {"1640-baptism-anna":[1600,1253,[[1170,1213,902]]],"1643-baptism-johann":[1600,1253,[[895,970,181]]],"1669-baptism-thomas":[1600,1208,[[376,448,829]]],"1670-baptism-barbara-stelzl":[1600,1208,[[1101,1179,866]]],"1696-baptism-georg":[1600,1178,[[271,342,157]]],"1699-burial-anna":[1600,1178,[[948,1000,785]]],"1701-baptism-johann-georg":[1600,1178,[[1001,1150,594]]],"1707-burial-johann":[1600,1178,[[951,1044,1019]]],"1722-burial-stainhirschner":[1600,1178,[[385,610,322]]],"1724-baptism-benedikt":[1600,1178,[[301,549,998]]],"1729-burial-fabian":[1600,1178,[[464,676,1088]]],"1745-burial-dorothea":[1600,1194,[[445,629,870]]],"1748-baptism-thomas":[1600,1246,[[1021,1202,1094]]],"1760-burial-georg":[2000,1568,[[1398,1547,574]]],"1775-baptism-michael":[2000,1568,[[1071,1167,955]]],"1801-burial-thomas":[2000,1546,[[540,784,614]]],"1807-baptism-leonhard":[1600,1355,[[84,152,543],[86,180,567]]],"1824-burial-susanna":[2000,1546,[[1015,1222,1375]]],"1836-baptism-johann-baptist":[1600,1316,[[78,195,693]]],"1836-burial-margaretha":[2000,1546,[[73,260,1326]]],"1867-burial-michael":[2000,1568,[[206,300,363],[181,320,384]]],"1868-baptism-george":[2000,1417,[[138,272,244],[138,248,294]]],"1869-baptism-augusta":[2000,1676,[[107,224,1486],[107,202,1534]]],"1871-baptism-william":[2000,1425,[[126,240,518],[128,230,566]]],"1872-baptism-john":[2000,1579,[[146,264,797],[148,240,843]]],"1873-baptism-eleonora":[2000,1579,[[146,254,1427],[140,245,1457]]],"1881-burial-theresia":[1247,905,[[83,199,347]]]};
+  const NS = "http://www.w3.org/2000/svg";
+  const keyOf = src => { const m = /record-([^/]+?)\.jpg/.exec(src || ""); return m && MARKS[m[1]] ? m[1] : null; };
+  const overlay = k => {
+    const [w, h, segs] = MARKS[k];
+    const svg = document.createElementNS(NS, "svg");
+    svg.setAttribute("class", "mk"); svg.setAttribute("viewBox", `0 0 ${w} ${h}`);
+    svg.setAttribute("preserveAspectRatio", "none"); svg.setAttribute("aria-hidden", "true"); svg.setAttribute("focusable", "false");
+    for (const [x1, x2, y] of segs) {
+      const l = document.createElementNS(NS, "line");
+      l.setAttribute("x1", x1); l.setAttribute("x2", x2); l.setAttribute("y1", y); l.setAttribute("y2", y);
+      svg.appendChild(l);
+    }
+    return svg;
+  };
+  const markFrame = img => {
+    const host = img.closest(".frame") || img.parentElement;
+    if (!host || host.querySelector(":scope > .mk")) return;
+    const k = keyOf(img.getAttribute("src")); if (!k) return;
+    host.classList.add("mk-host"); host.appendChild(overlay(k));
+  };
+  const scan = root => root.querySelectorAll && root.querySelectorAll(".frame img[src*='record-']").forEach(markFrame);
+  scan(document);
+  new MutationObserver(ms => ms.forEach(m => m.addedNodes.forEach(n => { if (n.nodeType === 1) scan(n); }))).observe(document.body, { childList: true, subtree: true });
+  /* Full-size view: wrap its picture once, then redraw the line whenever a picture opens */
+  const box = document.querySelector(".lightbox");
+  const big = box && box.querySelector("img");
+  if (!big) return;
+  const wrap = document.createElement("div"); wrap.className = "mk-host";
+  big.parentNode.insertBefore(wrap, big); wrap.appendChild(big);
+  const redraw = () => {
+    const old = wrap.querySelector(".mk"); if (old) old.remove();
+    const k = keyOf(big.getAttribute("src")); if (k) wrap.appendChild(overlay(k));
+  };
+  new MutationObserver(redraw).observe(big, { attributes: true, attributeFilter: ["src"] });
 })();
 </script>
 
