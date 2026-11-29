@@ -2190,6 +2190,7 @@ In Latin</div>
 </div>
 
 <script>
+const R = { b1640: "doc-1640", b1643: "doc-1643", m1665: "doc-1665", b1669: "doc-1669", g1670: "doc-1670", m1689: "doc-1689", m1695: "doc-1695", b1696: "doc-1696", m1699: "doc-1699", b1701: "doc-1701", w1713: "doc-1713", d1699: "doc-1699b", d1707: "doc-1707", d1722: "doc-1722b", d1729: "doc-1729", b1748: "doc-1748", d1745: "doc-1745", m1722: "doc-1722", b1724: "doc-1724", m1747: "doc-1747", m1774: "doc-1774", b1807: "doc-1807", m1801: "doc-1801", m1830: "doc-1830", m1884: "doc-1884", m1894: "doc-1894", m1899: "doc-1899", n1890: "doc-1890", e1890: "doc-1890e", n1893: "doc-1893", b1836: "doc-1836", b1846: "doc-1846", m1866: "doc-1866", d1881: "doc-1881", d1760: "doc-1760", d1801: "doc-1801b", d1824: "doc-1824", d1836: "doc-1836b", d1867: "doc-1867b", b1871: "doc-1871", m1867: "doc-1867", b1868: "doc-1868", b1869: "doc-1869", b1872: "doc-1872", b1873: "doc-1873", l1890: "doc-1890m", l1892: "doc-1892", w1895: "doc-1895" };
 const MAPS = a => "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(a);
 const CIN = ", Cincinnati, OH";
 
@@ -2572,7 +2573,6 @@ const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;",
 
 
 /* Source for each birth, marriage and death */
-const R = { b1640: "doc-1640", b1643: "doc-1643", m1665: "doc-1665", b1669: "doc-1669", g1670: "doc-1670", m1689: "doc-1689", m1695: "doc-1695", b1696: "doc-1696", m1699: "doc-1699", b1701: "doc-1701", w1713: "doc-1713", d1699: "doc-1699b", d1707: "doc-1707", d1722: "doc-1722b", d1729: "doc-1729", b1748: "doc-1748", d1745: "doc-1745", m1722: "doc-1722", b1724: "doc-1724", m1747: "doc-1747", m1774: "doc-1774", b1807: "doc-1807", m1801: "doc-1801", m1830: "doc-1830", m1884: "doc-1884", m1894: "doc-1894", m1899: "doc-1899", n1890: "doc-1890", e1890: "doc-1890e", n1893: "doc-1893", b1836: "doc-1836", b1846: "doc-1846", m1866: "doc-1866", d1881: "doc-1881", d1760: "doc-1760", d1801: "doc-1801b", d1824: "doc-1824", d1836: "doc-1836b", d1867: "doc-1867b", b1871: "doc-1871", m1867: "doc-1867", b1868: "doc-1868", b1869: "doc-1869", b1872: "doc-1872", b1873: "doc-1873", l1890: "doc-1890m", l1892: "doc-1892", w1895: "doc-1895" };
 const CITES = {
   georgU: { Married: ["Named with Magdalena as Anna’s parents, Dec 1640 (Matricula, Schorndorf001, image 10)", R.b1640], Children: ["Schorndorf parish baptisms, 1640 and 1643 (Matricula, Schorndorf001, images 10 and 15)", R.b1640], Recorded: ["Baptisms of 1640 and 1643; Johann’s wedding, 24 Apr 1665 (Schorndorf001, images 10, 15 and 61)", R.m1665] },
   magdalenaU: { Married: ["Named with Georg as Anna’s parents, Dec 1640 (Matricula, Schorndorf001, image 10)", R.b1640], Children: ["Schorndorf parish baptisms, 1640 and 1643 (Matricula, Schorndorf001, images 10 and 15)", R.b1643], Recorded: ["Baptisms of 1640 and 1643; Johann’s wedding, 24 Apr 1665 (Schorndorf001, images 10, 15 and 61)", R.m1665] },
