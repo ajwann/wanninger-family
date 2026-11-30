@@ -257,8 +257,8 @@ figure.plate figcaption b { font-family: var(--serif); font-weight: 500; font-si
 
 /* Documents */
 .docs { display: grid; gap: 28px; }
-.doc { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 24px; align-items: start; scroll-margin-top: 64px; }
-@media (max-width: 900px) { .doc { grid-template-columns: minmax(0, 1fr); } }
+article.doc { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 24px; align-items: start; scroll-margin-top: 64px; }
+@media (max-width: 900px) { article.doc { grid-template-columns: minmax(0, 1fr); } }
 .doc .imgs { display: grid; gap: 12px; min-width: 0; }
 .doc .imgs.pages { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
 .doc .imgs.pages .frame { cursor: zoom-in; padding: 0; font: inherit; width: 100%; }
@@ -489,6 +489,61 @@ nav.toc a[aria-current="true"] { color: var(--slate); box-shadow: inset 0 -2px 0
 .lightbox .mk-host img { width: 100%; }
 .lightbox .mk line { stroke-width: 3.5px; }
 </style>
+<style id="journey-css">
+/* Where do I fit, and the key to the labels */
+.fit { background: var(--paper); border: 1px solid var(--rule); border-radius: 14px; padding: 16px 18px; display: grid; gap: 10px; margin-top: 6px; }
+.fit h3 { font-size: 21px; }
+.chapter-head .fit p { font-size: 15px; color: var(--ink-2); }
+.fit-rows { display: grid; gap: 12px; margin: 0; padding: 0; list-style: none; }
+.fit-rows li { display: grid; gap: 6px; }
+.fit-rows .who { font-size: 13px; color: var(--muted); }
+.fit-rows .picks { display: flex; flex-wrap: wrap; gap: 6px; }
+.fit-rows button { font: inherit; font-size: 14.5px; padding: 6px 13px; border-radius: 999px; border: 1px solid var(--rule); background: var(--bg); color: var(--ink); cursor: pointer; }
+.fit-rows button:hover { border-color: var(--slate); }
+.key { display: grid; gap: 7px; margin: 4px 0 0; }
+.key > div { display: grid; grid-template-columns: 11.5em minmax(0, 1fr); gap: 12px; align-items: baseline; font-size: 14px; color: var(--ink-2); }
+.key dt { margin: 0; } .key dd { margin: 0; }
+.chip { display: inline-block; }
+
+/* Records inside an entry */
+.block h4 .n, .fold > summary .n { font-weight: 400; letter-spacing: .04em; }
+ul.recs { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 14px; margin: 0; padding: 0; list-style: none; }
+ul.recs li { display: grid; gap: 5px; align-content: start; font-size: 13.5px; line-height: 1.35; }
+ul.recs .frame { display: block; width: 100%; padding: 0; font: inherit; border: 1px solid var(--rule); border-radius: 8px; overflow: hidden; background: #fff; cursor: zoom-in; aspect-ratio: 4 / 3; }
+ul.recs .frame img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top left; }
+ul.recs .frame .mk { display: none; }
+ul.recs .t { color: var(--ink-2); }
+ul.recs .t .mono { color: var(--muted); font-size: 12px; }
+ul.recs a { font-size: 13px; color: var(--slate); }
+.rec-back { margin: 0 0 2px; }
+.rec-back a { display: inline-block; font-size: 14px; font-weight: 600; color: var(--paper) !important; background: var(--slate); border-radius: 999px; padding: 5px 13px; text-decoration: none; }
+.doc .txt .rec-people { font-size: 13.5px; }
+.rec-people b { font-weight: 600; color: var(--ink); }
+.rec-people a { color: var(--slate); }
+
+/* Folded parts of an entry */
+details.block.fold { display: block; border-top: 1px solid var(--rule); padding-top: 12px; }
+.fold > summary { cursor: pointer; font-family: var(--sans); font-size: 12px; text-transform: uppercase; letter-spacing: 0.12em; color: var(--muted); font-weight: 600; }
+.fold.interp > summary { color: var(--slate); }
+.fold > summary:hover { color: var(--ink); }
+.fold[open] > summary { margin-bottom: 10px; }
+.fold > .fineprint { margin-top: 8px; }
+details.block.interp.fold { border-top: 0; padding-top: 0; }
+
+@media (max-width: 900px) {
+  .fit-rows button { min-height: 44px; font-size: 16px; padding: 8px 15px; }
+  .fit-rows .who { font-size: 14px; }
+  .key > div { grid-template-columns: minmax(0, 1fr); gap: 3px; font-size: 15px; }
+  .fold > summary { min-height: 44px; display: flex; align-items: center; gap: 6px; font-size: 13px; }
+  .fold > summary::before { content: "▸"; font-size: 14px; }
+  .fold[open] > summary::before { content: "▾"; }
+  .fold > summary::-webkit-details-marker { display: none; }
+  ul.recs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  ul.recs a, .rec-people a { display: inline-flex; min-height: 44px; align-items: center; font-size: 15px; }
+  .rec-back a { min-height: 44px; display: inline-flex; align-items: center; font-size: 16px; }
+}
+@media print { .fit, .rec-back { display: none !important; } }
+</style>
 </head>
 <body>
 <div class="wrap">
@@ -525,13 +580,24 @@ nav.toc a[aria-current="true"] { color: var(--slate); box-shadow: inset 0 -2px 0
     <div class="chapter-head">
       <div class="eyebrow">The family tree</div>
       <h2>Choose a person to open their entry</h2>
-      <p>Each entry lists every address found for that person, the years they lived through, how their city changed, and how both probably shaped their life.</p>
-      <div class="chips" aria-label="How sure each fact is">
-        <span class="chip doc">Documented</span>
-        <span class="chip likely">Likely</span>
-        <span class="chip unproven">Unproven</span>
-        <span class="chip line">● Lawrence’s direct line</span>
+      <p>The oldest generation is at the top and the youngest at the bottom. Tap any name to open that person’s story: the records that name them, where they lived, and the times they lived through.</p>
+      <div class="fit" aria-labelledby="fitH">
+        <h3 id="fitH">Where do I fit?</h3>
+        <p>Start with the relative you know. Each entry links to that person’s parents and children, so you can walk up or down the tree from there.</p>
+        <ul class="fit-rows">
+          <li><span class="who">The four brothers, born 1922 to 1933</span><span class="picks"><button type="button" data-pick="lawrence">Lawrence W.</button><button type="button" data-pick="eugene">Eugene</button><button type="button" data-pick="robert">Robert J.</button><button type="button" data-pick="clementE">Clement E.</button></span></li>
+          <li><span class="who">Their father, born 1894</span><span class="picks"><button type="button" data-pick="clementSr">Clement W.</button></span></li>
+          <li><span class="who">The children who crossed from Bavaria in 1884</span><span class="picks"><button type="button" data-pick="george">George T.</button><button type="button" data-pick="augusta">Augusta</button><button type="button" data-pick="william">William</button><button type="button" data-pick="johnJr">John Jr.</button><button type="button" data-pick="clement1875">Clement</button></span></li>
+          <li><span class="who">Not sure? Start with the parents who brought them</span><span class="picks"><button type="button" data-pick="johnSr">John and Fanny</button></span></li>
+        </ul>
       </div>
+      <dl class="key" aria-label="What the labels mean">
+        <div><dt><span class="chip doc">Documented</span></dt><dd>A record names this person and their place in the family.</dd></div>
+        <div><dt><span class="chip likely">Likely</span></dt><dd>The records fit well, but the link rests partly on reasoning, not a record that says it outright.</dd></div>
+        <div><dt><span class="chip unproven">Unproven</span></dt><dd>A possible link on thin evidence, not yet backed by the records.</dd></div>
+        <div><dt><span class="chip line">● Lawrence’s direct line</span></dt><dd>Lawrence’s parents, grandparents and so on, back to 1640. The dot on a name in the tree means the same.</dd></div>
+      </dl>
+      <p class="fineprint">A word in brackets after a single fact, such as (certain) or (probable), rates that one fact.</p>
     </div>
 
     <div class="tree-layout">
@@ -540,9 +606,9 @@ nav.toc a[aria-current="true"] { color: var(--slate); box-shadow: inset 0 -2px 0
           <div class="gen-label"><span class="roman">I</span><span class="desc">Unteraigen, near Cham · recorded 1640–1665</span></div>
           <p class="gen-theme">Farmers through the Thirty Years’ War</p>
           <div class="couple">
-            <button class="person direct" data-id="georgU"><span class="nm">Georg Wäning</span><span class="yr"><abbr title="floruit: the years they appear in records">fl.</abbr> 1640–1665</span></button>
+            <button class="person direct" data-id="georgU"><span class="nm">Georg Wäning</span><span class="yr">recorded 1640–1665</span></button>
             <span class="amp">&amp;</span>
-            <button class="person direct" data-id="magdalenaU"><span class="nm">Magdalena</span><span class="yr"><abbr title="floruit: the years they appear in records">fl.</abbr> 1640–1643</span></button>
+            <button class="person direct" data-id="magdalenaU"><span class="nm">Magdalena</span><span class="yr">recorded 1640–1643</span></button>
           </div>
         </div>
         <div class="gen">
@@ -2704,9 +2770,11 @@ function cite(id, k) {
   return `<span class="cite"><b>Source</b>${esc(c[0])}${link}</span>`;
 }
 
+const CHIP_WORD = { doc: "Documented", likely: "Likely", unproven: "Unproven" };
 function chip(conf) {
-  const cls = conf[0];
-  return `<span class="chip ${cls}">${esc(conf[1])}</span>`;
+  const cls = conf[0], word = CHIP_WORD[cls];
+  const txt = !word || conf[1].toLowerCase().includes(word.toLowerCase()) ? conf[1] : word;
+  return `<span class="chip ${cls}">${esc(txt)}</span>`;
 }
 
 
@@ -2889,9 +2957,47 @@ function spellingBlock(id) {
     </div>`;
 }
 
+/* Which records each person's entry points to. Most come from the entry's own source notes;
+   these records name the person in their text but no source note links them yet. */
+const EXTRA_RECS = {
+  "doc-1890e": ["george", "augusta", "william", "johnJr"],
+  "doc-1913": ["george"], "doc-1915": ["george"], "doc-1917": ["george"],
+  "doc-1916": ["johnJr"],
+  "doc-1925": ["clementSr", "lawrence", "eugene", "clementE"],
+  "doc-1950": ["clementSr", "johnJr", "lawrence", "robert"],
+};
+function recordsOf(id) {
+  const p = PEOPLE[id], set = new Set();
+  Object.entries(EXTRA_RECS).forEach(([d, ids]) => { if (ids.includes(id)) set.add(d); });
+  Object.values(CITES[id] || {}).forEach(c => { if (c[1]) set.add(c[1]); });
+  const pt = PORTRAIT[id]; if (pt && pt[2].startsWith("doc-")) set.add(pt[2]);
+  (p.facts || []).forEach(f => { if (f[2]) set.add(f[2]); });
+  return [...set].filter(d => document.getElementById(d)).sort();
+}
+function recordsBlock(id) {
+  const recs = recordsOf(id);
+  if (!recs.length) return "";
+  const items = recs.map(d => {
+    const art = document.getElementById(d);
+    const img = art.querySelector(".imgs img");
+    const h = art.querySelector("h3");
+    const yr = (/^doc-(\d{4})/.exec(d) || [])[1] || "";
+    const title = h ? h.textContent.trim() : "Record";
+    const pic = img ? `<button type="button" class="frame zoom" aria-label="Open ${esc(title)} full size" aria-haspopup="dialog"><img src="${esc(img.getAttribute("src"))}" data-full="${esc(img.dataset.full || img.getAttribute("src"))}" alt="${esc(img.getAttribute("alt") || "")}" loading="lazy"></button>` : "";
+    return `<li>${pic}<span class="t"><span class="mono">${yr}</span> ${esc(title)}</span><a href="#${d}" class="doc-jump">Read it ↓</a></li>`;
+  }).join("");
+  return `<div class="block">
+      <h4>Records that name ${esc(p0(id))} <span class="n">· ${recs.length}</span></h4>
+      <ul class="recs">${items}</ul>
+      <p class="fineprint">Tap a page to see it full size, or read the transcription further down the page.</p>
+    </div>`;
+}
+function p0(id) { const n = PEOPLE[id].name; return n.split(" ")[0]; }
+let current = null, backTo = null;
 function render(id) {
   const p = PEOPLE[id];
   if (!p) return;
+  current = id;
   const end = p.died || p.last || p.born + 30;
   const range = p.range || `${p.born}${p.died ? "–" + p.died : "–?"}`;
   const pt = PORTRAIT[id];
@@ -2900,7 +3006,7 @@ function render(id) {
   if (p.crossed) chips.push(`<span class="chip doc">Westernland, 1884</span>`);
 
   const vit = p.vitals.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}${cite(id, k)}</dd>`).join("");
-  const facts = p.facts.map(([f, s]) => `<li><span>${esc(f)}</span><span class="src">${esc(s)}</span></li>`).join("");
+  const facts = p.facts.map(([f, s, d]) => `<li><span>${esc(f)}</span><span class="src">${esc(s)}${d && document.getElementById(d) ? ` · <a href="#${d}" class="doc-jump">See the record ↓</a>` : ""}</span></li>`).join("");
 
   const addr = p.addresses.length
     ? `<div class="addr">${p.addresses.map(a => `
@@ -2909,8 +3015,8 @@ function render(id) {
           <span class="where">${esc(a.a)}<small>${esc(a.note)}</small></span>
           <a class="map" href="${MAPS(a.q || a.a + CIN)}" target="_blank" rel="noopener" aria-label="Map of ${esc(a.a)}, opens in a new tab">Map ↗</a>
         </div>`).join("")}</div>
-       <p class="fineprint">Numbers may have changed since; see the note at the foot of the page.</p>`
-    : `<p class="empty">No address has been found for this person yet.</p>`;
+       ${p.addresses.some(a => !a.q) ? `<p class="fineprint">House numbers may have changed since; see the note at the foot of the page.</p>` : ""}`
+    : "";
 
   const world = WORLD.filter(([y]) => y >= p.born && y <= end)
     .map(([y, t]) => `<li><span class="y">${y}${ageAt(id, y)}</span><span>${esc(t)}</span></li>`).join("");
@@ -2949,28 +3055,29 @@ function render(id) {
       <span class="src">${pt[2].startsWith("doc-") ? `<a href="#${pt[2]}">See the record ↓</a>` : esc(pt[2])}</span>
     </div>` : ""}
     ${familyBlock(id)}
+    ${recordsBlock(id)}
     ${spellingBlock(id)}
-    <div class="block">
+    ${addr ? `<div class="block">
       <h4>Known addresses</h4>
       ${addr}
-    </div>
-    <div class="block">
-      <h4>What the records say</h4>
+    </div>` : ""}
+    ${p.facts.length ? `<details class="block fold">
+      <summary>Everything the records say <span class="n">· ${p.facts.length}</span></summary>
       <ul class="facts">${facts}</ul>
-    </div>
-    <div class="block interp">
-      <span class="tag">How the times likely shaped this life · interpretation</span>
+    </details>` : ""}
+    ${p.impact ? `<details class="block interp fold">
+      <summary>How the times likely shaped this life <span class="n">· interpretation</span></summary>
       <p>${esc(p.impact)}</p>
-    </div>
-    <div class="block">
-      <h4>The world in their lifetime</h4>
+    </details>` : ""}
+    ${world ? `<details class="block fold">
+      <summary>The world in their lifetime <span class="n">· ${(world.match(/<li/g) || []).length}</span></summary>
       <ul class="events">${world}</ul>
-    </div>
-    <div class="block">
-      <h4>Their city, changing</h4>
-      <ul class="events">${city || `<li><span class="y">—</span><span>No city changes recorded for these years.</span></li>`}</ul>
-      <p class="fineprint">● marks a change that reached a place where this person lived.</p>
-    </div>
+    </details>` : ""}
+    ${city ? `<details class="block fold">
+      <summary>Their city, changing <span class="n">· ${(city.match(/<li/g) || []).length}</span></summary>
+      <ul class="events">${city}</ul>
+      ${city.includes('class="here"') ? `<p class="fineprint">● marks a change that reached a place where this person lived.</p>` : ""}
+    </details>` : ""}
     ${walkBlock(id)}
     <div class="jump">${jumps.join("")}</div>`;
 
@@ -3034,9 +3141,17 @@ document.addEventListener("keydown", e => {
 (PHONE.addEventListener ? PHONE.addEventListener("change", () => { if (!PHONE.matches) closeSheet(); }) : null);
 
 document.querySelectorAll(".person").forEach(b => b.addEventListener("click", () => select(b.dataset.id, true)));
+document.querySelectorAll("[data-pick]").forEach(b => b.addEventListener("click", () => {
+  const id = b.dataset.pick;
+  select(id, true);
+  const btn = document.querySelector(`.person[data-id="${id}"]`);
+  if (btn && !PHONE.matches) btn.scrollIntoView({ block: "center" });
+}));
 
 entry.addEventListener("click", e => {
   if (e.target.closest("[data-close]")) { leaveSheet(); return; }
+  const dj = e.target.closest('a[href^="#doc-"]');
+  if (dj) { backTo = current; if (dj.getAttribute("href") === location.hash) setTimeout(showBack, 0); return; }
   const go = e.target.closest("[data-go]");
   if (go) {
     select(go.dataset.go, true);
@@ -3139,6 +3254,29 @@ function onNav() {
 }
 window.addEventListener("hashchange", onNav);
 window.addEventListener("popstate", onNav);
+
+/* On a record: a way back to the entry you came from, and links to everyone it names */
+function showBack() {
+  document.querySelectorAll(".rec-back").forEach(x => x.remove());
+  const h = (location.hash || "").slice(1);
+  const art = h.startsWith("doc-") ? document.getElementById(h) : null;
+  if (!art || !backTo || !PEOPLE[backTo]) return;
+  (art.querySelector(".txt") || art).insertAdjacentHTML("afterbegin", `<p class="rec-back"><a href="#${backTo}">← Back to ${esc(PEOPLE[backTo].name)}</a></p>`);
+}
+window.addEventListener("hashchange", showBack);
+(() => {
+  const who = {};
+  Object.keys(PEOPLE).forEach(id => recordsOf(id).forEach(d => (who[d] = who[d] || []).push(id)));
+  Object.entries(who).forEach(([d, ids]) => {
+    const art = document.getElementById(d);
+    const txt = art.querySelector(".txt") || art;
+    const html = `<p class="rec-people"><b>Family entries linked to this record:</b> ${ids.map(id => `<a href="#${id}">${esc(PEOPLE[id].name)}</a>`).join(", ")}</p>`;
+    const idx = txt.querySelector(".to-index");
+    idx ? idx.insertAdjacentHTML("beforebegin", html) : txt.insertAdjacentHTML("beforeend", html);
+  });
+})();
+/* Print every folded part of an entry */
+window.addEventListener("beforeprint", () => entry.querySelectorAll("details").forEach(d => { d.open = true; }));
 
 /* Say when a link opens a new tab */
 function markNewTab(root) {
