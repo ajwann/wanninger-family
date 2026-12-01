@@ -490,16 +490,7 @@ nav.toc a[aria-current="true"] { color: var(--slate); box-shadow: inset 0 -2px 0
 .lightbox .mk line { stroke-width: 3.5px; }
 </style>
 <style id="journey-css">
-/* Where do I fit, and the key to the labels */
-.fit { background: var(--paper); border: 1px solid var(--rule); border-radius: 14px; padding: 16px 18px; display: grid; gap: 10px; margin-top: 6px; }
-.fit h3 { font-size: 21px; }
-.chapter-head .fit p { font-size: 15px; color: var(--ink-2); }
-.fit-rows { display: grid; gap: 12px; margin: 0; padding: 0; list-style: none; }
-.fit-rows li { display: grid; gap: 6px; }
-.fit-rows .who { font-size: 13px; color: var(--muted); }
-.fit-rows .picks { display: flex; flex-wrap: wrap; gap: 6px; }
-.fit-rows button { font: inherit; font-size: 14.5px; padding: 6px 13px; border-radius: 999px; border: 1px solid var(--rule); background: var(--bg); color: var(--ink); cursor: pointer; }
-.fit-rows button:hover { border-color: var(--slate); }
+/* The key to the labels */
 .key { display: grid; gap: 7px; margin: 4px 0 0; }
 .key > div { display: grid; grid-template-columns: 11.5em minmax(0, 1fr); gap: 12px; align-items: baseline; font-size: 14px; color: var(--ink-2); }
 .key dt { margin: 0; } .key dd { margin: 0; }
@@ -531,8 +522,6 @@ details.block.fold { display: block; border-top: 1px solid var(--rule); padding-
 details.block.interp.fold { border-top: 0; padding-top: 0; }
 
 @media (max-width: 900px) {
-  .fit-rows button { min-height: 44px; font-size: 16px; padding: 8px 15px; }
-  .fit-rows .who { font-size: 14px; }
   .key > div { grid-template-columns: minmax(0, 1fr); gap: 3px; font-size: 15px; }
   .fold > summary { min-height: 44px; display: flex; align-items: center; gap: 6px; font-size: 13px; }
   .fold > summary::before { content: "▸"; font-size: 14px; }
@@ -542,7 +531,7 @@ details.block.interp.fold { border-top: 0; padding-top: 0; }
   ul.recs a, .rec-people a { display: inline-flex; min-height: 44px; align-items: center; font-size: 15px; }
   .rec-back a { min-height: 44px; display: inline-flex; align-items: center; font-size: 16px; }
 }
-@media print { .fit, .rec-back { display: none !important; } }
+@media print { .rec-back { display: none !important; } }
 </style>
 </head>
 <body>
@@ -581,16 +570,6 @@ details.block.interp.fold { border-top: 0; padding-top: 0; }
       <div class="eyebrow">The family tree</div>
       <h2>Choose a person to open their entry</h2>
       <p>The oldest generation is at the top and the youngest at the bottom. Tap any name to open that person’s story: the records that name them, where they lived, and the times they lived through.</p>
-      <div class="fit" aria-labelledby="fitH">
-        <h3 id="fitH">Where do I fit?</h3>
-        <p>Start with the relative you know. Each entry links to that person’s parents and children, so you can walk up or down the tree from there.</p>
-        <ul class="fit-rows">
-          <li><span class="who">The four brothers, born 1922 to 1933</span><span class="picks"><button type="button" data-pick="lawrence">Lawrence W.</button><button type="button" data-pick="eugene">Eugene</button><button type="button" data-pick="robert">Robert J.</button><button type="button" data-pick="clementE">Clement E.</button></span></li>
-          <li><span class="who">Their father, born 1894</span><span class="picks"><button type="button" data-pick="clementSr">Clement W.</button></span></li>
-          <li><span class="who">The children who crossed from Bavaria in 1884</span><span class="picks"><button type="button" data-pick="george">George T.</button><button type="button" data-pick="augusta">Augusta</button><button type="button" data-pick="william">William</button><button type="button" data-pick="johnJr">John Jr.</button><button type="button" data-pick="clement1875">Clement</button></span></li>
-          <li><span class="who">Not sure? Start with the parents who brought them</span><span class="picks"><button type="button" data-pick="johnSr">John and Fanny</button></span></li>
-        </ul>
-      </div>
       <dl class="key" aria-label="What the labels mean">
         <div><dt><span class="chip doc">Documented</span></dt><dd>A record names this person and their place in the family.</dd></div>
         <div><dt><span class="chip likely">Likely</span></dt><dd>The records fit well, but the link rests partly on reasoning, not a record that says it outright.</dd></div>
@@ -3141,12 +3120,6 @@ document.addEventListener("keydown", e => {
 (PHONE.addEventListener ? PHONE.addEventListener("change", () => { if (!PHONE.matches) closeSheet(); }) : null);
 
 document.querySelectorAll(".person").forEach(b => b.addEventListener("click", () => select(b.dataset.id, true)));
-document.querySelectorAll("[data-pick]").forEach(b => b.addEventListener("click", () => {
-  const id = b.dataset.pick;
-  select(id, true);
-  const btn = document.querySelector(`.person[data-id="${id}"]`);
-  if (btn && !PHONE.matches) btn.scrollIntoView({ block: "center" });
-}));
 
 entry.addEventListener("click", e => {
   if (e.target.closest("[data-close]")) { leaveSheet(); return; }
