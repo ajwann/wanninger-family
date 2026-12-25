@@ -121,6 +121,16 @@ section.chapter { padding-block: 56px 8px; display: grid; gap: 24px; scroll-marg
 .spelling i { font-family: var(--serif); font-style: italic; font-size: 15px; color: var(--ink); }
 .descent { font-size: 13px; color: var(--muted); display: flex; align-items: center; gap: 8px; }
 .descent::before { content: ""; width: 1px; height: 18px; background: var(--slate); display: inline-block; }
+/* Possible earlier Wanningers: a panel of its own, with nothing joining it to the line below */
+.earlier { display: grid; gap: 8px; margin-bottom: 26px; padding: 14px; border: 1px dashed var(--muted); border-radius: 14px; }
+.earlier h3 { font-size: 20px; line-height: 1.2; }
+.earlier p { font-size: 13.5px; color: var(--muted); max-width: 62ch; }
+.earlier ul { list-style: none; margin: 4px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(148px, 1fr)); gap: 8px; }
+.earlier li { display: grid; min-width: 0; }
+.earlier .person { background: transparent; padding: 8px 10px; border-color: var(--muted); align-content: start; }
+.earlier .person .nm { font-size: 16px; }
+.earlier .person[aria-pressed="true"] { background: var(--slate); }
+@media (max-width: 900px) { .earlier { padding: 12px; } .earlier p { font-size: 15px; } .earlier ul { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); } .earlier .person { padding: 7px 8px; } .earlier .person .nm { font-size: 15px; } .earlier .person .yr { font-size: 12px; } }
 .tree-note { font-size: 13px; color: var(--muted); padding-top: 12px; border-top: 1px solid var(--rule); display: grid; gap: 8px; }
 
 /* Entry panel */
@@ -523,6 +533,7 @@ ul.recs a { font-size: 13px; color: var(--slate); }
 
 /* Folded parts of an entry */
 details.block.fold { display: block; border-top: 1px solid var(--rule); padding-top: 12px; }
+.entry-head + details.block.fold { border-top: 0; padding-top: 0; }
 .fold > summary { cursor: pointer; font-family: var(--sans); font-size: 12px; text-transform: uppercase; letter-spacing: 0.12em; color: var(--muted); font-weight: 600; }
 .fold.interp > summary { color: var(--slate); }
 .fold > summary:hover { color: var(--ink); }
@@ -578,7 +589,7 @@ details.block.interp.fold { border-top: 0; padding-top: 0; }
     <div class="chapter-head">
       <div class="eyebrow">The family tree</div>
       <h2>Choose a person to open their entry</h2>
-      <p>The oldest generation is at the top and the youngest at the bottom. Tap any name to open that person’s story: the records that name them, where they lived, and the times they lived through.</p>
+      <p>The oldest proven generation is numbered I, near the top, and the youngest is at the bottom. Tap any name to open that person’s story: the records that name them, where they lived, and the times they lived through.</p>
       <dl class="key" aria-label="What the labels mean">
         <div><dt><span class="chip doc">Documented</span></dt><dd>A record names this person and their place in the family.</dd></div>
         <div><dt><span class="chip likely">Likely</span></dt><dd>The records fit well, but the link rests partly on reasoning, not a record that says it outright.</dd></div>
@@ -590,6 +601,22 @@ details.block.interp.fold { border-top: 0; padding-top: 0; }
 
     <div class="tree-layout">
       <div class="tree" id="treeEl">
+        <div class="earlier" id="earlier">
+          <h3>Possible earlier Wanningers</h3>
+          <p>No record shows that any of these men is Georg’s ancestor. They carried the name near Cham before him. Tap a name for its source.</p>
+          <ul>
+            <li><button class="person tentative" data-id="e1447jung"><span class="nm">The young Waninger</span><span class="yr">1447, Radling</span></button></li>
+            <li><button class="person tentative" data-id="e1447kunz"><span class="nm">Kunz Waninger</span><span class="yr">1447, Radling</span></button></li>
+            <li><button class="person tentative" data-id="e1447alt"><span class="nm">The old Weninger</span><span class="yr">1447, Radling</span></button></li>
+            <li><button class="person tentative" data-id="e1516"><span class="nm">Jörg Wanynger</span><span class="yr">1516, Cham</span></button></li>
+            <li><button class="person tentative" data-id="e1562"><span class="nm">Andre Waninger</span><span class="yr">1562, Brunn</span></button></li>
+            <li><button class="person tentative" data-id="e1590"><span class="nm">Georg Waninger</span><span class="yr">1590, Haderstadl</span></button></li>
+            <li><button class="person tentative" data-id="e1609"><span class="nm">Hans Waninger</span><span class="yr">1609, near Cham</span></button></li>
+            <li><button class="person tentative" data-id="e1630h"><span class="nm">Hanns Waninger</span><span class="yr">1630, Ponholz</span></button></li>
+            <li><button class="person tentative" data-id="e1630m"><span class="nm">Mathäus Waninger</span><span class="yr">1630, Ponholz</span></button></li>
+            <li><button class="person tentative" data-id="e1630s"><span class="nm">Sebastian Waninger</span><span class="yr">1630, Ponholz</span></button></li>
+          </ul>
+        </div>
         <div class="gen">
           <div class="gen-label"><span class="roman">I</span><span class="desc">Unteraigen, near Cham · recorded 1640–1665</span></div>
           <p class="gen-theme">Farmers through the Thirty Years’ War</p>
@@ -713,7 +740,7 @@ details.block.interp.fold { border-top: 0; padding-top: 0; }
           </div>
         </div>
         <div class="tree-note">
-          <p>The first eight generations come from the Schorndorf parish registers. A Georg Wäninger of Unteraigen whose wife was Barbara in 1669 and 1670 may be the first Georg married again, or a younger man of the same name. A Georg Wäninger of Unteraigen married as a widower in 1678 and again in 1679. Johann and Elisabeth seem to have had two sons named Thomas: the one who married at Penting in 1689, and another who married at Thierling in 1695 while the first was still married. Thomas had two sons named Georg, in 1696 and 1701, so which one married in 1722, and so whether Anna or Maria was his mother, is not settled. A second Georg, a widower, died at Penting in 1760, which leans toward the 1701 son. Every step from Benedikt down to Lawrence rests on a record that names the parents. The step from the Georg who married in 1722 up to Thomas rests on elimination instead, because Georg’s marriage entry names no parents and no other Wäninger household has turned up in Penting in those years. A dashed outline means the person’s place in the family rests on thin evidence. William’s other son, John F. (1897–1974), and the families of George and John Jr. are left out to keep the tree on Lawrence’s line.</p>
+          <p>The first eight generations come from the Schorndorf parish registers. A Georg Wäninger of Unteraigen whose wife was Barbara in 1669 and 1670 may be the first Georg married again, or a younger man of the same name. A Georg Wäninger of Unteraigen married as a widower in 1678 and again in 1679. Johann and Elisabeth seem to have had two sons named Thomas: the one who married at Penting in 1689, and another who married at Thierling in 1695 while the first was still married. Thomas had two sons named Georg, in 1696 and 1701, so which one married in 1722, and so whether Anna or Maria was his mother, is not settled. A second Georg, a widower, died at Penting in 1760, which leans toward the 1701 son. Every step from Benedikt down to Lawrence rests on a record that names the parents. The step from the Georg who married in 1722 up to Thomas rests on elimination instead, because Georg’s marriage entry names no parents and no other Wäninger household has turned up in Penting in those years. The men with dashed outlines at the top of the tree have no proven place in the family. William’s other son, John F. (1897–1974), and the families of George and John Jr. are left out to keep the tree on Lawrence’s line.</p>
           <p>Only historical addresses of people who have died are shown, from records dated 1884 to 1955.</p>
         </div>
       </div>
@@ -2309,11 +2336,92 @@ const MAPS = a => "https://www.google.com/maps/search/?api=1&query=" + encodeURI
 const CIN = ", Cincinnati, OH";
 
 const PEOPLE = {
+  /* Possible earlier Wanningers: early: true keeps them out of the line, the lifelines and the counts */
+  e1447jung: {
+    name: "The young Waninger", short: "him", aka: "“der Jung waninger”; no first name given", range: "1447", early: true,
+    born: 1447, last: 1447, line: false, conf: ["unproven", "Unproven"],
+    vitals: [["Recorded", "1447, holding a farm at Radling, near Penting"], ["Source", "A charter of 1447, printed in Monumenta Boica 25"], ["Link to Georg", "Unproven. No record names him as an ancestor or relative of Georg of Unteraigen"]],
+    facts: [["In 1447 Beatrix, Countess Palatine, gave Gnadenberg abbey a group of farms at “Rädling”. One of them was “den hof da der Jung waninger auf sizt”: the farm where the young Waninger lives (unproven link)", "Monumenta Boica 25 (Munich 1823), Gnadenberg no. XXI, pp. 50–51, repeated in no. XXIII", R.g1447], ["“Young” suggests that an older Waninger was known there too, perhaps “the old Weninger” of the same charter. The charter does not say so (an inference)", "Monumenta Boica 25 (Munich 1823), Gnadenberg no. XXI, pp. 50–51, repeated in no. XXIII", R.g1447]],
+    addresses: [{"when": "1447", "a": "Radling", "q": "Radling, Schorndorf, Landkreis Cham, Germany", "note": "“Rädling” in the charter; about 1.7 km from Penting and 5 km from Unteraigen"}],
+    places: ["bavaria"], crossed: false, bavarian: true
+  },
+  e1447kunz: {
+    name: "Kunz Waninger", short: "Kunz", aka: "“der kunz waninger”; Kunz is a short form of Konrad", range: "1447", early: true,
+    born: 1447, last: 1447, line: false, conf: ["unproven", "Unproven"],
+    vitals: [["Recorded", "1447, holding a farm at Radling, near Penting"], ["Source", "A charter of 1447, printed in Monumenta Boica 25"], ["Link to Georg", "Unproven. No record names him as an ancestor or relative of Georg of Unteraigen"]],
+    facts: [["In 1447 Beatrix, Countess Palatine, gave Gnadenberg abbey a group of farms at “Rädling”. One of them was “den hof da der kunz waninger auf sizt”: the farm where Kunz Waninger lives (unproven link)", "Monumenta Boica 25 (Munich 1823), Gnadenberg no. XXI, pp. 50–51, repeated in no. XXIII", R.g1447]],
+    addresses: [{"when": "1447", "a": "Radling", "q": "Radling, Schorndorf, Landkreis Cham, Germany", "note": "“Rädling” in the charter; about 1.7 km from Penting and 5 km from Unteraigen"}],
+    places: ["bavaria"], crossed: false, bavarian: true
+  },
+  e1447alt: {
+    name: "The old Weninger", short: "him", aka: "“dem allten weninger”; no first name given", range: "1447", early: true,
+    born: 1447, last: 1447, line: false, conf: ["unproven", "Unproven"],
+    vitals: [["Recorded", "1447, beside an empty cottage plot at Radling"], ["Source", "A charter of 1447, printed in Monumenta Boica 25"], ["Link to Georg", "Unproven. No record names him as an ancestor or relative of Georg of Unteraigen"]],
+    facts: [["The same 1447 charter places an empty cottage plot at “Rädling” beside “dem allten weninger”, the old Weninger. The spelling differs, but he is named in the same village as the two Waningers, so the name is probably the same (unproven link)", "Monumenta Boica 25 (Munich 1823), Gnadenberg no. XXI, pp. 50–51, repeated in no. XXIII", R.g1447]],
+    addresses: [{"when": "1447", "a": "Radling", "q": "Radling, Schorndorf, Landkreis Cham, Germany", "note": "“Rädling” in the charter; about 1.7 km from Penting and 5 km from Unteraigen"}],
+    places: ["bavaria"], crossed: false, bavarian: true
+  },
+  e1516: {
+    name: "Jörg Wanynger", short: "Jörg", aka: "“Jorg Wanynger”", range: "1516", early: true,
+    born: 1516, last: 1516, line: false, conf: ["unproven", "Unproven"],
+    vitals: [["Recorded", "1516, in the Burgtor quarter of the town of Cham"], ["Source", "A muster roll of 1516, read in a modern transcription"], ["Link to Georg", "Unproven. No record names him as an ancestor or relative of Georg of Unteraigen"]],
+    facts: [["Listed in the Burgtor quarter of Cham in the muster roll of 1516, the list of men who could be called to arms (unproven link)", "Staatsarchiv Amberg, Fürstentum Obere Pfalz, Regierung, Musterungen 5 l; transcribed by Heribert Batzl, on the website of the Gesellschaft für Familienforschung in der Oberpfalz"]],
+    addresses: [{"when": "1516", "a": "Cham", "q": "Cham, Oberpfalz, Germany", "note": "The town itself, in the Burgtor quarter"}],
+    places: ["bavaria"], crossed: false, bavarian: true
+  },
+  e1562: {
+    name: "Andre Waninger", short: "Andre", aka: "“Waninger Andre”", range: "1562", early: true,
+    born: 1562, last: 1562, line: false, conf: ["unproven", "Unproven"],
+    vitals: [["Recorded", "1562, at Brunn"], ["Source", "A muster roll of 1562, seen in an index"], ["Not certain", "Only an index of the old records has been seen, not the original page"], ["Link to Georg", "Unproven. No record names him as an ancestor or relative of Georg of Unteraigen"]],
+    facts: [["Listed at Brunn in the muster roll of 1562. This is probably the Brunn that belonged to the parish of Schorndorf, the same parish as Unteraigen (unproven link)", "Staatsarchiv Amberg, Musterungen 19 L, no. 70 of the list, as listed in Günther Rinck, Namensliste über die Einwohner der Stadt Cham sowie der näheren Umgebung, Gesellschaft für Familienforschung in der Oberpfalz, no. 24 (2000), p. 52"]],
+    addresses: [],
+    places: ["bavaria"], crossed: false, bavarian: true
+  },
+  e1590: {
+    name: "Georg Waninger", short: "Georg", aka: "“Waninger Georg”, of Haderstadl; not the Georg of Unteraigen", range: "1590", early: true,
+    born: 1590, last: 1590, line: false, conf: ["unproven", "Unproven"],
+    vitals: [["Recorded", "1590, at Haderstadl"], ["Source", "A survey of farms and people in the Cham court district, 1590, seen in an index"], ["Not certain", "Only an index of the old records has been seen, not the original page"], ["Link to Georg", "Unproven. No record names him as an ancestor or relative of Georg of Unteraigen"]],
+    facts: [["Listed at Haderstadl in 1590, in a survey of the farms and people of the Cham court district, fifty years before Georg of Unteraigen first appears. The first name is the same, but nothing else ties them (unproven link)", "Bayerisches Hauptstaatsarchiv, Kurbayern Hofkammer, Hofanlagenbuch 11 (formerly Geheimes Landesarchiv 1026), no. 488 of the list, as listed in Günther Rinck, Namensliste über die Einwohner der Stadt Cham sowie der näheren Umgebung, Gesellschaft für Familienforschung in der Oberpfalz, no. 24 (2000), p. 52; call number from no. 26 (2001)"]],
+    addresses: [{"when": "1590", "a": "Haderstadl", "q": "Haderstadl, Cham, Germany", "note": "In the parish of Cham"}],
+    places: ["bavaria"], crossed: false, bavarian: true
+  },
+  e1609: {
+    name: "Hans Waninger", short: "Hans", aka: "a subject of the lord of Sattelpeilnstein", range: "1609", early: true,
+    born: 1609, last: 1609, line: false, conf: ["unproven", "Unproven"],
+    vitals: [["Recorded", "May 1609, among the subjects of the lord of Sattelpeilnstein, south of Cham"], ["Source", "A printed history of the castle and lordship"], ["May be the same man", "Hanns Waninger of Ponholz, 1630"], ["Link to Georg", "Unproven. No record names him as an ancestor or relative of Georg of Unteraigen"]],
+    facts: [["In May 1609 he and others complained about their lord, Hans Georg von Peilstein, who wanted them to fetch his brewing barley from Bohemia. The account does not name his village (unproven link)", "“Burg und Herrschaft Sattelpeilnstein”, Verhandlungen des Historischen Vereins für Oberpfalz und Regensburg, p. 42 (heimatforschung-regensburg.de)"], ["He and the Hanns of Ponholz in 1630 may be the same man: Hans and Hanns are one name, and Ponholz was one of that lord’s villages. No record says so (unproven)", "Compared from the two sources"]],
+    addresses: [],
+    places: ["bavaria"], crossed: false, bavarian: true
+  },
+  e1630h: {
+    name: "Hanns Waninger", short: "Hanns", aka: "“Waninger Hanns”", range: "1630", early: true,
+    born: 1630, last: 1630, line: false, conf: ["unproven", "Unproven"],
+    vitals: [["Recorded", "1630, at Ponholz"], ["Source", "A court record of 1630, seen in an index"], ["Not certain", "Only an index of the old records has been seen, not the original page"], ["May be the same man", "Hans Waninger of 1609, under the lord of Sattelpeilnstein"], ["Link to Georg", "Unproven. No record names him as an ancestor or relative of Georg of Unteraigen"]],
+    facts: [["Listed at Ponholz in the court record of 1630, one of three Waningers there, ten years before Georg first appears at Unteraigen. Their kinship is not stated (unproven link)", "Stadtarchiv Cham, B 122b, no. 307 of the list, as listed in Günther Rinck, Namensliste über die Einwohner der Stadt Cham sowie der näheren Umgebung, Gesellschaft für Familienforschung in der Oberpfalz, no. 24 (2000), p. 52"], ["Ponholz was in the parish of Schorndorf, like Georg’s Unteraigen, and stayed in it until 1947. The parish’s surviving books begin only in 1639", "Matricula Online, history of the parish of Schorndorf"], ["He and the Hans of the 1609 complaint may be the same man: Hans and Hanns are one name, and Ponholz was one of the lord of Sattelpeilnstein’s villages. No record says so (unproven)", "Compared from the two sources"]],
+    addresses: [{"when": "1630", "a": "Ponholz", "q": "Ponholz, Michelsneukirchen, Germany", "note": "In the parish of Schorndorf until 1947"}],
+    places: ["bavaria"], crossed: false, bavarian: true
+  },
+  e1630m: {
+    name: "Mathäus Waninger", short: "Mathäus", aka: "“Waninger Mathäus”", range: "1630", early: true,
+    born: 1630, last: 1630, line: false, conf: ["unproven", "Unproven"],
+    vitals: [["Recorded", "1630, at Ponholz"], ["Source", "A court record of 1630, seen in an index"], ["Not certain", "Only an index of the old records has been seen, not the original page"], ["Link to Georg", "Unproven. No record names him as an ancestor or relative of Georg of Unteraigen"]],
+    facts: [["Listed at Ponholz in the court record of 1630, one of three Waningers there, ten years before Georg first appears at Unteraigen. Their kinship is not stated (unproven link)", "Stadtarchiv Cham, B 122b, no. 308 of the list, as listed in Günther Rinck, Namensliste über die Einwohner der Stadt Cham sowie der näheren Umgebung, Gesellschaft für Familienforschung in der Oberpfalz, no. 24 (2000), p. 52"], ["Ponholz was in the parish of Schorndorf, like Georg’s Unteraigen, and stayed in it until 1947. The parish’s surviving books begin only in 1639", "Matricula Online, history of the parish of Schorndorf"]],
+    addresses: [{"when": "1630", "a": "Ponholz", "q": "Ponholz, Michelsneukirchen, Germany", "note": "In the parish of Schorndorf until 1947"}],
+    places: ["bavaria"], crossed: false, bavarian: true
+  },
+  e1630s: {
+    name: "Sebastian Waninger", short: "Sebastian", aka: "“Waninger Sebastian”", range: "1630", early: true,
+    born: 1630, last: 1630, line: false, conf: ["unproven", "Unproven"],
+    vitals: [["Recorded", "1630, at Ponholz"], ["Source", "A court record of 1630, seen in an index"], ["Not certain", "Only an index of the old records has been seen, not the original page"], ["Link to Georg", "Unproven. No record names him as an ancestor or relative of Georg of Unteraigen"]],
+    facts: [["Listed at Ponholz in the court record of 1630, one of three Waningers there, ten years before Georg first appears at Unteraigen. Their kinship is not stated (unproven link)", "Stadtarchiv Cham, B 122b, no. 309 of the list, as listed in Günther Rinck, Namensliste über die Einwohner der Stadt Cham sowie der näheren Umgebung, Gesellschaft für Familienforschung in der Oberpfalz, no. 24 (2000), p. 52"], ["Ponholz was in the parish of Schorndorf, like Georg’s Unteraigen, and stayed in it until 1947. The parish’s surviving books begin only in 1639", "Matricula Online, history of the parish of Schorndorf"]],
+    addresses: [{"when": "1630", "a": "Ponholz", "q": "Ponholz, Michelsneukirchen, Germany", "note": "In the parish of Schorndorf until 1947"}],
+    places: ["bavaria"], crossed: false, bavarian: true
+  },
   georgU: {
     name: "Georg Wäning", aka: "“Georg Wäning” of Unteraigen; “Georg Wäninger” in 1665", range: "fl. 1640–1665",
     born: 1610, last: 1665, line: true, conf: ["likely", "Documented in Bavaria"],
     vitals: [["Born", "Not found; probably about 1600 to 1615, before the parish books begin in 1639"], ["Married", "Magdalena, before 1640; the wedding is not in the surviving books"], ["Children", "Anna, baptized December 1640; Johann, baptized early 1643"], ["Recorded", "1640 and 1643 at his children’s baptisms; 1665 at Johann’s wedding"], ["Died", "Not found"]],
-    facts: [["Father of Anna, baptized December 1640, with his wife Magdalena", "Schorndorf parish baptisms, Schorndorf001, image 10"], ["Father of Johann, baptized early 1643", "Schorndorf001, image 15"], ["Named as Johann’s father, “Georgen Wäningers … zu Undter Aigen”, at Johann’s wedding in 1665", "Schorndorf001, image 61"], ["A Georg Wäninger of Unteraigen had a wife named Barbara in 1669 and 1670. He may be this Georg, married again, or a younger man of the same name", "Schorndorf002, images 9 and 10"], ["His wedding to Magdalena was looked for in the parishes around Cham whose books begin before 1640. It is not in the marriage indexes of Arnschwang, Arrach or Stallwang", "Matricula Online: Arnschwang020, image 107; Arrach015, image 91; Stallwang012, image 31"], ["Wanningers were farming a short walk away almost two centuries earlier. In 1447 Beatrix, Countess Palatine, gave Gnadenberg abbey a group of farms at “Rädling”, among them “den hof da der Jung waninger auf sizt” and “den hof da der kunz waninger auf sizt”: one farm held by the young Waninger and one by Kunz Waninger. An empty cottage plot lay beside “dem allten weninger”, the old Weninger. Rädling is almost certainly Radling, about 1.7 km from Penting and 5 km from Unteraigen. These are the oldest Wanningers found near Cham. No record joins them to Georg (unproven)", "Monumenta Boica 25 (Munich 1823), Gnadenberg no. XXI, pp. 50–51, repeated in no. XXIII", R.g1447], ["A “Jorg Wanynger” is listed in the Burgtor quarter of the town of Cham in the muster roll of 1516, more than a century before this Georg. Nothing links the two yet (unproven)", "Staatsarchiv Amberg, Fürstentum Obere Pfalz, Regierung, Musterungen 5 l; transcribed by Heribert Batzl, on the website of the Gesellschaft für Familienforschung in der Oberpfalz"], ["A Hans Waninger stood between them in time: in May 1609 he and others complained about their lord, Hans Georg von Peilstein of Sattelpeilnstein, south of Cham, who wanted them to fetch his brewing barley from Bohemia. The account does not name his village, and nothing shows he was related to Georg (unproven)", "“Burg und Herrschaft Sattelpeilnstein”, Verhandlungen des Historischen Vereins für Oberpfalz und Regensburg, p. 42 (heimatforschung-regensburg.de)"], ["More men of the name lived around Cham before him, in an index of old Cham records: Andre Waninger at Brunn in 1562, Georg Waninger at Haderstadl in 1590, and Hanns, Mathäus and Sebastian Waninger at Ponholz in 1630. Ponholz was also one of the Peilstein villages, so Hanns may be the Hans of the 1609 complaint. None is shown to be this Georg’s father or brother (unproven; from the index only, the originals have not been seen)", "Staatsarchiv Amberg, Musterungen 19 L (1562); Bayerisches Hauptstaatsarchiv, Hofanlagenbuch 11, no. 488 of the list (1590); Stadtarchiv Cham, B 122b, nos. 307–309 (1630); all as listed in Günther Rinck, Namensliste über die Einwohner der Stadt Cham sowie der näheren Umgebung, Gesellschaft für Familienforschung in der Oberpfalz, no. 24 (2000) and no. 26 (2001)"], ["He seems to have come to Unteraigen only after 1633. The rent books of the Cham provostry, which owned the farms there, name three holders at “Aign near Schorndorf” in 1633, Hanns, Stephan and Hans Weber, and three at “Aign” in 1565, Hans Paur, Lenz Janß and Lindl Prem. No Wanninger is indexed in either (an inference; Aign is taken to be Unteraigen, which had three provostry farms)", "Staatsarchiv Amberg, Paulanerkloster Amberg 82 (1565) and 83 (1633), as listed in Rinck, no. 26 (2001)"], ["A Georg and a Hannß Wäninger are listed one after the other at Unteraigen in the tax book of 1666 to 1669, beside Hannß Weber, and Georg again in the Cham court minutes of 1670. This fits Georg and his son Johann, in records separate from the church books, though the Georg could be the younger man of 1669 (likely)", "Bayerisches Hauptstaatsarchiv, Hofanlagsbuch 1666–1669, nos. 282–284 of the list; Stadtarchiv Cham, B 123c, no. 252 (1670); as listed in Rinck, no. 24 (2000)"], ["Another Wanninger family farmed at Zirnberg, Landorf and Reisach, south of Cham, by the 1620s, and is the source of the “Zirnberg” ancestors in some online trees. No record ties it to Unteraigen. Two men there named Georg were dead by April 1634, one of Reisach whose widow was also called Magdalena, and one of Landorf who was burned by Swedish soldiers in January 1634, so neither is this Georg", "Stallwang baptism index, 1625–1637 (Matricula, Stallwang010, image 56); Stallwang burial index, 1632–1634 (Stallwang012, image 77); Hildebrandt family tables, GenWiki"], ["No trade is recorded for him. His son Johann was a farmer at Unteraigen, so Georg probably farmed there too (an inference)", "Johann’s entries of 1689 and 1695, Schorndorf008, images 81 and 84"], ["Likely farmed under the Paulaner provostry of Cham as landlord: in 1752 it owned all three farms in Unteraigen, the Kaiser and Fürst full farms and the Graf half farm. That is proven for 1752 only; for the 1640s to 1680s it is unproven", "Piendl, Das Landgericht Cham (Historischer Atlas von Bayern, Altbayern 8, 1955), from the 1752 Konskription and 1760 Hofanlagsbuch"]],
+    facts: [["Father of Anna, baptized December 1640, with his wife Magdalena", "Schorndorf parish baptisms, Schorndorf001, image 10"], ["Father of Johann, baptized early 1643", "Schorndorf001, image 15"], ["Named as Johann’s father, “Georgen Wäningers … zu Undter Aigen”, at Johann’s wedding in 1665", "Schorndorf001, image 61"], ["A Georg Wäninger of Unteraigen had a wife named Barbara in 1669 and 1670. He may be this Georg, married again, or a younger man of the same name", "Schorndorf002, images 9 and 10"], ["His wedding to Magdalena was looked for in the parishes around Cham whose books begin before 1640. It is not in the marriage indexes of Arnschwang, Arrach or Stallwang", "Matricula Online: Arnschwang020, image 107; Arrach015, image 91; Stallwang012, image 31"], ["Wanningers were farming a short walk away almost two centuries earlier. In 1447 Beatrix, Countess Palatine, gave Gnadenberg abbey a group of farms at “Rädling”, among them “den hof da der Jung waninger auf sizt” and “den hof da der kunz waninger auf sizt”: one farm held by the young Waninger and one by Kunz Waninger. An empty cottage plot lay beside “dem allten weninger”, the old Weninger. Rädling is almost certainly Radling, about 1.7 km from Penting and 5 km from Unteraigen. These are the oldest Wanningers found near Cham. No record joins them to Georg (unproven)", "Monumenta Boica 25 (Munich 1823), Gnadenberg no. XXI, pp. 50–51, repeated in no. XXIII", R.g1447], ["A “Jorg Wanynger” is listed in the Burgtor quarter of the town of Cham in the muster roll of 1516, more than a century before this Georg. Nothing links the two yet (unproven)", "Staatsarchiv Amberg, Fürstentum Obere Pfalz, Regierung, Musterungen 5 l; transcribed by Heribert Batzl, on the website of the Gesellschaft für Familienforschung in der Oberpfalz"], ["A Hans Waninger stood between them in time: in May 1609 he and others complained about their lord, Hans Georg von Peilstein of Sattelpeilnstein, south of Cham, who wanted them to fetch his brewing barley from Bohemia. The account does not name his village, and nothing shows he was related to Georg (unproven)", "“Burg und Herrschaft Sattelpeilnstein”, Verhandlungen des Historischen Vereins für Oberpfalz und Regensburg, p. 42 (heimatforschung-regensburg.de)"], ["More men of the name lived around Cham before him, in an index of old Cham records: Andre Waninger at Brunn in 1562, Georg Waninger at Haderstadl in 1590, and Hanns, Mathäus and Sebastian Waninger at Ponholz in 1630. Ponholz was in Georg’s own parish of Schorndorf. It was also one of the Peilstein villages, so Hanns may be the Hans of the 1609 complaint. None is shown to be this Georg’s father or brother (unproven; from the index only, the originals have not been seen)", "Staatsarchiv Amberg, Musterungen 19 L (1562); Bayerisches Hauptstaatsarchiv, Hofanlagenbuch 11, no. 488 of the list (1590); Stadtarchiv Cham, B 122b, nos. 307–309 (1630); all as listed in Günther Rinck, Namensliste über die Einwohner der Stadt Cham sowie der näheren Umgebung, Gesellschaft für Familienforschung in der Oberpfalz, no. 24 (2000) and no. 26 (2001)"], ["He seems to have come to Unteraigen only after 1633. The rent books of the Cham provostry, which owned the farms there, name three holders at “Aign near Schorndorf” in 1633, Hanns, Stephan and Hans Weber, and three at “Aign” in 1565, Hans Paur, Lenz Janß and Lindl Prem. No Wanninger is indexed in either (an inference; Aign is taken to be Unteraigen, which had three provostry farms)", "Staatsarchiv Amberg, Paulanerkloster Amberg 82 (1565) and 83 (1633), as listed in Rinck, no. 26 (2001)"], ["A Georg and a Hannß Wäninger are listed one after the other at Unteraigen in the tax book of 1666 to 1669, beside Hannß Weber, and Georg again in the Cham court minutes of 1670. This fits Georg and his son Johann, in records separate from the church books, though the Georg could be the younger man of 1669 (likely)", "Bayerisches Hauptstaatsarchiv, Hofanlagsbuch 1666–1669, nos. 282–284 of the list; Stadtarchiv Cham, B 123c, no. 252 (1670); as listed in Rinck, no. 24 (2000)"], ["Another Wanninger family farmed at Zirnberg, Landorf and Reisach, south of Cham, by the 1620s, and is the source of the “Zirnberg” ancestors in some online trees. No record ties it to Unteraigen. Two men there named Georg were dead by April 1634, one of Reisach whose widow was also called Magdalena, and one of Landorf who was burned by Swedish soldiers in January 1634, so neither is this Georg", "Stallwang baptism index, 1625–1637 (Matricula, Stallwang010, image 56); Stallwang burial index, 1632–1634 (Stallwang012, image 77); Hildebrandt family tables, GenWiki"], ["No trade is recorded for him. His son Johann was a farmer at Unteraigen, so Georg probably farmed there too (an inference)", "Johann’s entries of 1689 and 1695, Schorndorf008, images 81 and 84"], ["Likely farmed under the Paulaner provostry of Cham as landlord: in 1752 it owned all three farms in Unteraigen, the Kaiser and Fürst full farms and the Graf half farm. That is proven for 1752 only; for the 1640s to 1680s it is unproven", "Piendl, Das Landgericht Cham (Historischer Atlas von Bayern, Altbayern 8, 1955), from the 1752 Konskription and 1760 Hofanlagsbuch"]],
     addresses: [{ when: "1640–1665", a: "Unteraigen", q: "Unteraigen, 93489 Schorndorf, Germany", note: "Named as his home in 1640, 1643 and 1665" }],
     places: ["bavaria"], crossed: false, bavarian: true,
     impact: "Georg is the earliest Wanninger of this line found so far, and he raised his children in the middle of the Thirty Years’ War. Swedish armies crossed into Bavaria from 1632, and the fighting, the soldiers quartered on farms and the plague that came with them emptied farms across the region. That he kept a farm at Unteraigen through it, and that his son Johann was farming there a generation later, is the earliest thing the records tell about the family."
@@ -2805,7 +2913,7 @@ function chip(conf) {
 /* A short portrait and one moment from the records for each person.
    [portrait, moment, source]: source is a document id on this page, or a plain source line. */
 const PORTRAIT = {
-  georgU: ["The earliest Wanninger the records name. Georg was raising a family at Unteraigen, a hamlet near Cham, while the Thirty Years’ War was still being fought across Bavaria, and his son Johann carried the family on into the peace.",
+  georgU: ["The earliest proven ancestor on this line. Georg was raising a family at Unteraigen, a hamlet near Cham, while the Thirty Years’ War was still being fought across Bavaria, and his son Johann carried the family on into the peace.",
     "In December 1640 Georg and Magdalena had their daughter Anna baptized. Her godfather, Johann Mayr of Zürling(?), stood godfather to their son Johann too, in 1643.", "doc-1640"],
   magdalenaU: ["Magdalena is known only by her first name, as the mother of Anna in 1640 and of Johann in 1643. She bore her children in the war years, when soldiers, hunger and disease passed through the district again and again.",
     "At Johann’s wedding in 1665 the priest wrote of him as the son of “Georgen Wäningers und Magdalena seiner Hausfrauen”: Georg Wäninger and Magdalena, his wife.", "doc-1665"],
@@ -3016,7 +3124,7 @@ function recordsBlock(id) {
       <p class="fineprint">Tap a page to see it full size, or read the transcription further down the page.</p>
     </div>`;
 }
-function p0(id) { const n = PEOPLE[id].name; return n.split(" ")[0]; }
+function p0(id) { return PEOPLE[id].short || PEOPLE[id].name.split(" ")[0]; }
 let current = null, backTo = null;
 function render(id) {
   const p = PEOPLE[id];
@@ -3042,11 +3150,11 @@ function render(id) {
        ${p.addresses.some(a => !a.q) ? `<p class="fineprint">House numbers may have changed since; see the note at the foot of the page.</p>` : ""}`
     : "";
 
-  const world = WORLD.filter(([y]) => y >= p.born && y <= end)
+  const world = WORLD.filter(([y]) => !p.early && y >= p.born && y <= end)
     .map(([y, t]) => `<li><span class="y">${y}${ageAt(id, y)}</span><span>${esc(t)}</span></li>`).join("");
 
   const places = p.places;
-  const city = CITY.filter(([y, pl]) => y >= p.born && y <= end && (pl.includes("all") ? !(places.length === 1 && places[0] === "bavaria") : pl.some(x => places.includes(x))))
+  const city = CITY.filter(([y, pl]) => !p.early && y >= p.born && y <= end && (pl.includes("all") ? !(places.length === 1 && places[0] === "bavaria") : pl.some(x => places.includes(x))))
     .map(([y, pl, title, t, hit]) => {
       const here = hit && (hit === "all" || hit === "arrival" ? p.crossed || hit === "all" : places.includes(hit));
       return `<li class="${here ? "here" : ""}"><span class="y">${y}${ageAt(id, y)}</span><span><b>${esc(title)}.</b> ${esc(t)}</span></li>`;
@@ -3054,8 +3162,8 @@ function render(id) {
 
   const jumps = [];
   if (p.crossed) jumps.push(`<a href="#crossing">The Westernland crossing →</a>`);
-  if (p.bavarian) jumps.push(`<a href="#bavaria">Life in Bavaria and why they left →</a>`);
-  jumps.push(`<a href="#cincinnati">Cincinnati timeline →</a>`);
+  if (p.bavarian && !p.early) jumps.push(`<a href="#bavaria">Life in Bavaria and why they left →</a>`);
+  if (!p.early) jumps.push(`<a href="#cincinnati">Cincinnati timeline →</a>`);
 
   entry.innerHTML = `
     <div class="sheet-bar"><button type="button" class="sheet-close" data-close>← Family tree</button><span class="sheet-name" aria-hidden="true">${esc(p.name)}</span></div>
@@ -3065,7 +3173,7 @@ function render(id) {
       <div class="aka">${esc(p.aka)} · <span class="mono">${range}</span></div>
       <dl class="vitals">${vit}</dl>
       <div class="entry-actions">
-        <button type="button" class="btn-quiet" data-copy="${id}">Copy link to ${esc(p.name.split(" ")[0])}</button>
+        <button type="button" class="btn-quiet" data-copy="${id}">Copy link to ${esc(p.early ? p.name : p.name.split(" ")[0])}</button>
         <input class="linkbox" type="text" readonly hidden aria-label="Link to this entry">
       </div>
     </header>
@@ -3085,7 +3193,7 @@ function render(id) {
       <h4>Known addresses</h4>
       ${addr}
     </div>` : ""}
-    ${p.facts.length ? `<details class="block fold">
+    ${p.facts.length ? `<details class="block fold"${p.early ? " open" : ""}>
       <summary>Everything the records say <span class="n">· ${p.facts.length}</span></summary>
       <ul class="facts">${facts}</ul>
     </details>` : ""}
@@ -3103,7 +3211,7 @@ function render(id) {
       ${city.includes('class="here"') ? `<p class="fineprint">● marks a change that reached a place where this person lived.</p>` : ""}
     </details>` : ""}
     ${walkBlock(id)}
-    <div class="jump">${jumps.join("")}</div>`;
+    ${jumps.length ? `<div class="jump">${jumps.join("")}</div>` : ""}`;
 
   document.querySelectorAll(".person").forEach(b => b.setAttribute("aria-pressed", b.dataset.id === id ? "true" : "false"));
   entry.scrollTop = 0;
@@ -3244,7 +3352,7 @@ buildLifelines($("#llEl"), {
 
 /* Header counts, worked out from the data so they stay current */
 (() => {
-  const ids = Object.keys(PEOPLE);
+  const ids = Object.keys(PEOPLE).filter(id => !PEOPLE[id].early);
   const addr = new Set(ids.flatMap(id => PEOPLE[id].addresses.map(a => a.a)));
   $("#nPeople").textContent = ids.length;
   $("#nAddr").textContent = addr.size;
